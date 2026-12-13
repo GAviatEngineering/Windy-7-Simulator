@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windy 7 Simulator — Multi-Version Interactive Guide (V1.6, V1.5, V1.4)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            aero: {
+              ocean: '#0ea5e9',
+              emerald: '#10b981',
+              violet: '#8b5cf6',
+              crimson: '#f43f5e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle glassmorphism and scrollbar styling */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #070d19;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(14, 165, 233, 0.14), transparent 36%),
+        radial-gradient(circle at 86% 12%, rgba(139, 92, 246, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.08), transparent 42%);
+      min-height: 100vh;
+    }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .glass-card {
+      background: rgba(17, 26, 46, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 10px 30px -12px rgba(2, 132, 199, 0.25);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.7);
+    }
+  </style>
+</head>
+<body class="text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Top Sticky Navigation & Version Switcher -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 flex items-center justify-center shadow-lg shadow-sky-500/20 border border-white/20 shrink-0">
+              <span class="font-mono font-bold text-white text-sm">W7</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+                  Windy 7 Simulator
+                </h1>
+                <span class="px-2 py-0.5 text-xs font-mono font-semibold rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30">
+                  Interactive Guide
+                </span>
+              </div>
+              <p class="text-xs text-slate-400 hidden sm:block">
+                Walkthroughs, parody apps &amp; version differences for V1.6, V1.5, and V1.4
+              </p>
+            </div>
+          </div>
+
+          <!-- Mobile Quick Reset Progress Button -->
+          <button
+            id="resetProgressMobile"
+            type="button"
+            onclick="resetCurrentProgress()"
+            class="lg:hidden px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
+            title="Reset checklist progress for active view"
+          >
+            Reset Steps
+          </button>
+        </div>
+
+        <!-- Version Switcher & Compare Tab (Default active: V1.6) -->
+        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 lg:pb-0" role="tablist" aria-label="Simulator Version Selector">
+          <button
+            id="tab-v1_6"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            onclick="setActiveView('v1_6')"
+            class="view-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap border"
+          >
+            <span>V1.6</span>
+            <span class="px-1.5 py-0.2 text-[10px] font-mono uppercase rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              Latest in Arc
+            </span>
+          </button>
+
+          <button
+            id="tab-v1_5"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            onclick="setActiveView('v1_5')"
+            class="view-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap border"
+          >
+            <span>V1.5</span>
+            <span class="hidden md:inline text-[11px] font-normal opacity-80">Aero &amp; Donate</span>
+          </button>
+
+          <button
+            id="tab-v1_4"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            onclick="setActiveView('v1_4')"
+            class="view-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap border"
+          >
+            <span>V1.4</span>
+            <span class="hidden md:inline text-[11px] font-normal opacity-80">Core &amp; 1m BSOD</span>
+          </button>
+
+          <button
+            id="tab-compare"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            onclick="setActiveView('compare')"
+            class="view-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap border"
+          >
+            <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+            </svg>
+            <span>Compare Versions</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <!-- Toast / Feedback Banner (replaces alert()) -->
+    <div id="statusToast" class="hidden rounded-xl px-4 py-3 text-sm font-medium border flex items-center justify-between gap-3">
+      <span id="statusToastText"></span>
+      <button type="button" onclick="hideToast()" class="text-xs opacity-75 hover:opacity-100 px-2 py-0.5 rounded">
+        Dismiss
+      </button>
+    </div>
+
+    <!-- Dynamic App Body -->
+    <div id="appContent"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-6 border-t border-slate-800/70 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div>
+      Windy 7 Simulator Companion Guide • Covers <span class="font-mono text-slate-300">V1.6</span>, <span class="font-mono text-slate-300">V1.5</span>, and <span class="font-mono text-slate-300">V1.4</span> (unconfirmed build specifics explicitly flagged).
+    </div>
+    <div class="flex items-center gap-4">
+      <button type="button" onclick="setActiveView('compare')" class="hover:text-sky-300 transition">
+        Version Changelog
+      </button>
+      <button type="button" onclick="resetAllProgress()" class="hover:text-rose-300 transition">
+        Clear All Checklists
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Windy 7 Simulator Multi-Version Tutorial Data & State Controller (V1.6, V1.5, V1.4)
+     * Encapsulates walkthrough steps, mechanic reference cards, and version differences
+     * while clearly flagging any unconfirmed fine-grained details from V1.4–V1.6.
+     */
+
+    const VERSION_DATA = {
+      v1_6: {
+        id: 'v1_6',
+        label: 'V1.6',
+        badge: 'Latest in V1.4–V1.6 Arc',
+        sourceScope: 'V1.6 Release (Progression from V1.4 & V1.5)',
+        accent: 'emerald',
+        summary:
+          'Culminates the V1.4 -> V1.5 -> V1.6 progression with Aero Glass customization (themes, opacity, blur), Minecoins/BTC/USD economy progression, Windy Donate, Boogle Phrome & Bmail parody apps, 1-minute BSOD hazard handling, Computer file folders including secret/weird documents, and achievements such as "You are rich!" and "What a weird document!".',
+        highlights: [
+          'Aero Glass themes, opacity, and blur tuning carried forward from V1.5 into V1.6',
+          'Minecoins mining, BTC/USD conversion/cash-out flow, and Windy Donate app support',
+          'Boogle Phrome & Bmail parody apps, 1-minute BSOD sequence, and Computer file folders',
+          'Achievements including "You are rich!" and "What a weird document!" (exact internal unlock thresholds/counts in V1.6: unconfirmed fine-grained detail)'
+        ],
+        steps: [
+          {
+            id: 'v16-s1',
+            phase: 'Phase 1 • Desktop & Aero Glass',
+            title: 'Tune Aero Glass Themes, Opacity & Blur on Your Desktop',
+            category: 'economy',
+            tags: ['v1.6', 'aero glass', 'themes', 'opacity', 'blur', 'desktop', 'ui'],
+            summary:
+              'Configure Windy 7’s Aero Glass appearance—including theme styling, opacity, and blur—so windows and panels match your preference before browsing or mining.',
+            details: [
+              'Open desktop/window appearance controls to adjust Aero Glass themes, opacity, and blur effects (introduced/expanded across V1.5 and carried into V1.6).',
+              'Arrange desktop windows for Boogle Phrome, Bmail, Computer, and mining/economy tools.',
+              'Note: Exact UI menu labels and slider ranges in V1.6 are an unconfirmed fine-grained detail—verify directly in your V1.6 build.'
+            ],
+            tip: 'Clean window layout makes switching between Boogle Phrome, Bmail, and Computer folders much easier during risky downloads or BSOD recovery.'
+          },
+          {
+            id: 'v16-s2',
+            phase: 'Phase 2 • Parody Web & Risky Downloads',
+            title: 'Use Boogle Phrome & Bmail Parody Apps and Watch for 1-Minute BSOD Triggers',
+            category: 'trap',
+            tags: ['v1.6', 'boogle phrome', 'bmail', 'parody', 'bsod', '1-minute bsod', 'download'],
+            summary:
+              'Browse parody sites in Boogle Phrome, check messages or prompts in Bmail, and stay ready for high-risk downloads or system instability that can trigger a 1-minute BSOD sequence.',
+            details: [
+              'Use Boogle Phrome to search and navigate parody web pages/downloads, and use Bmail for parody mail interactions.',
+              'Be cautious with deceptive or risky download choices—instability/malicious triggers can initiate a 1-minute BSOD sequence.',
+              'Note: Exact button counts, timer seconds, or specific recovery steps in V1.6 (beyond the 1-minute BSOD sequence) are unconfirmed fine-grained details.'
+            ],
+            warning: 'Avoid careless clicks on questionable downloads in Boogle Phrome if you want to protect active mining or cash-out momentum.'
+          },
+          {
+            id: 'v16-s3',
+            phase: 'Phase 3 • Minecoins, BTC/USD & Windy Donate',
+            title: 'Mine Minecoins, Convert/Cash Out BTC/USD & Explore Windy Donate',
+            category: 'economy',
+            tags: ['v1.6', 'minecoins', 'btc', 'usd', 'cash out', 'windy donate', 'you are rich'],
+            summary:
+              'Generate Minecoins, track BTC/USD conversion/cash-outs, and interact with Windy Donate (introduced in V1.5 and continued in V1.6) while working toward wealth achievements like "You are rich!".',
+            details: [
+              'Run Minecoins mining to accumulate coins and convert/cash out value through the BTC/USD economy.',
+              'Test Windy Donate features available in the desktop environment and monitor how balance changes affect progression.',
+              'Aim for the "You are rich!" achievement by building high wealth/balance (exact numerical threshold in V1.6: unconfirmed fine-grained detail).'
+            ],
+            tip: 'Check both coin generation and BTC/USD cash-out status regularly so crashes or interruptions do not catch you off guard.'
+          },
+          {
+            id: 'v16-s4',
+            phase: 'Phase 4 • Computer Folders & Secret Achievements',
+            title: 'Explore Computer File Folders for Secret/Weird Documents ("What a weird document!")',
+            category: 'achievement',
+            tags: ['v1.6', 'computer', 'folders', 'secret', 'weird document', 'achievements', 'you are rich'],
+            summary:
+              'Inspect Computer file folders to uncover secret or weird documents that trigger "What a weird document!", and review unlocked achievements including "You are rich!".',
+            details: [
+              'Open Computer and browse available file folders thoroughly, including newly created, hidden, or unusual files.',
+              'Inspect strange/weird documents to unlock the "What a weird document!" achievement.',
+              'Check your achievements tracker to verify "You are rich!", "What a weird document!", and other milestones (exact achievement list/count in V1.6: unconfirmed fine-grained detail).'
+            ],
+            tip: 'Revisit Computer folders after downloads, economy milestones, or system events in case new weird/secret files appear.'
+          }
+        ],
+        mechanics: [
+          {
+            title: 'Aero Glass (Themes, Opacity & Blur)',
+            category: 'economy',
+            description:
+              'Carries V1.5’s Aero Glass customization—themes, opacity, and blur—into V1.6. [Unconfirmed fine-grained detail: exact preset names and slider bounds.]'
+          },
+          {
+            title: 'Minecoins, BTC/USD & Windy Donate',
+            category: 'economy',
+            description:
+              'Combines Minecoins mining, BTC/USD conversion/cash-out mechanics, and the Windy Donate app. [Unconfirmed fine-grained detail: exact exchange rates, payout caps, or donate tiers.]'
+          },
+          {
+            title: 'Boogle Phrome & Bmail Parody Apps',
+            category: 'trap',
+            description:
+              'Parody browser (Boogle Phrome) and email (Bmail) apps driving web navigation, messages, and risky download encounters. [Unconfirmed fine-grained detail: exact shortcut keys or email templates.]'
+          },
+          {
+            title: '1-Minute BSOD Sequence',
+            category: 'trap',
+            description:
+              'System crash sequence lasting approximately 1 minute when triggered by risky/malicious events. [Unconfirmed fine-grained detail: exact Safe Mode or recovery sub-steps in V1.6.]'
+          },
+          {
+            title: 'Computer Folders & Weird Documents',
+            category: 'recovery',
+            description:
+              'File folders inside Computer where players can discover secret or weird documents. [Unconfirmed fine-grained detail: exact folder paths and file names.]'
+          },
+          {
+            title: '"You are rich!" & "What a weird document!"',
+            category: 'achievement',
+            description:
+              'Key achievements tied to amassing wealth ("You are rich!") and finding/opening strange files ("What a weird document!"). [Unconfirmed fine-grained detail: exact unlock conditions/total count.]'
+          }
+        ],
+        achievementsNote:
+          'Includes achievements such as "You are rich!" and "What a weird document!". [Unconfirmed fine-grained detail: exact total achievement count and hidden trigger rules.]'
+      },
+
+      v1_5: {
+        id: 'v1_5',
+        label: 'V1.5',
+        badge: 'Aero & Donate Expansion',
+        sourceScope: 'V1.5 Release (Between V1.4 and V1.6)',
+        accent: 'indigo',
+        summary:
+          'Expands on V1.4’s core Windy 7 simulation by adding Aero Glass customization (themes, opacity, blur) and the Windy Donate app alongside Minecoins/BTC/USD progression, Boogle Phrome & Bmail parody apps, 1-minute BSOD hazards, Computer folders, and achievements like "You are rich!" and "What a weird document!".',
+        highlights: [
+          'Adds Aero Glass customization (themes, opacity, and blur) over V1.4’s baseline desktop',
+          'Introduces Windy Donate alongside Minecoins & BTC/USD economy progression',
+          'Retains Boogle Phrome & Bmail parody apps, 1-minute BSOD events, and Computer file folders',
+          'Supports achievements including "You are rich!" and "What a weird document!" (exact V1.5 unlock numbers: unconfirmed fine-grained detail)'
+        ],
+        steps: [
+          {
+            id: 'v15-s1',
+            phase: 'Phase 1 • V1.5 Aero Glass Upgrade',
+            title: 'Customize Aero Glass Themes, Opacity & Blur',
+            category: 'economy',
+            tags: ['v1.5', 'aero glass', 'themes', 'opacity', 'blur', 'customization'],
+            summary:
+              'Use V1.5’s Aero Glass options to adjust themes, opacity, and blur on the Windy 7 interface.',
+            details: [
+              'Explore the Aero Glass customization options added in V1.5 to tweak themes, opacity, and blur.',
+              'Balance visual transparency and blur so text and controls remain crisp during gameplay.'
+            ],
+            tip: 'If high blur or low opacity makes small text harder to read, dial opacity up slightly while keeping the Aero look.'
+          },
+          {
+            id: 'v15-s2',
+            phase: 'Phase 2 • Windy Donate & BTC/USD Loop',
+            title: 'Use Windy Donate Alongside Minecoins & BTC/USD Cash-Outs',
+            category: 'economy',
+            tags: ['v1.5', 'windy donate', 'minecoins', 'btc', 'usd', 'you are rich'],
+            summary:
+              'Pair Minecoins mining and BTC/USD cash-outs with V1.5’s Windy Donate app while working toward "You are rich!".',
+            details: [
+              'Mine Minecoins and manage BTC/USD conversions/cash-outs as you build funds.',
+              'Open Windy Donate (new in V1.5) to see how donations work and how they fit into your run.',
+              'Note: Exact donation amounts, conversion formulas, or "You are rich!" thresholds in V1.5 are unconfirmed fine-grained details.'
+            ],
+            warning: 'Avoid donating away all your funds right before a cash-out or milestone check unless intentional.'
+          },
+          {
+            id: 'v15-s3',
+            phase: 'Phase 3 • Boogle Phrome, Bmail & 1-Minute BSOD',
+            title: 'Navigate Boogle Phrome & Bmail Without Triggering Unwanted 1-Minute BSODs',
+            category: 'trap',
+            tags: ['v1.5', 'boogle phrome', 'bmail', 'bsod', '1-minute bsod', 'parody'],
+            summary:
+              'Use Boogle Phrome and Bmail parody apps carefully so risky downloads or errors do not catch you off guard with a 1-minute BSOD.',
+            details: [
+              'Search and browse in Boogle Phrome and check Bmail messages/prompts.',
+              'Watch for triggers that initiate the 1-minute BSOD sequence.',
+              'Note: Exact BSOD recovery prompts or trigger probabilities in V1.5 are unconfirmed fine-grained details.'
+            ]
+          },
+          {
+            id: 'v15-s4',
+            phase: 'Phase 4 • Computer Folders & Weird Documents',
+            title: 'Search Computer Folders for Secret/Weird Documents',
+            category: 'achievement',
+            tags: ['v1.5', 'computer', 'weird document', 'secret', 'achievements'],
+            summary:
+              'Browse Computer file folders to spot secret or weird documents for "What a weird document!" and track your achievements.',
+            details: [
+              'Open Computer and check folders for unusual or secret documents.',
+              'Open/inspect weird documents to trigger "What a weird document!" and check your achievements list.'
+            ]
+          }
+        ],
+        mechanics: [
+          {
+            title: 'Aero Glass Themes, Opacity & Blur',
+            category: 'economy',
+            description:
+              'V1.5 enhancement allowing customization of Aero Glass themes, opacity, and blur. [Unconfirmed fine-grained detail: exact theme names or slider increments.]'
+          },
+          {
+            title: 'Windy Donate App',
+            category: 'economy',
+            description:
+              'Introduced in V1.5 alongside Minecoins and BTC/USD economy systems. [Unconfirmed fine-grained detail: exact UI fields or rewards/effects.]'
+          },
+          {
+            title: 'Minecoins & BTC/USD Economy',
+            category: 'economy',
+            description:
+              'Mining Minecoins and converting/cashing out BTC/USD toward wealth goals such as "You are rich!". [Unconfirmed fine-grained detail: exact rates and thresholds.]'
+          },
+          {
+            title: 'Boogle Phrome, Bmail & 1-Minute BSOD',
+            category: 'trap',
+            description:
+              'Parody browser and mail apps paired with 1-minute BSOD crash events. [Unconfirmed fine-grained detail: exact recovery sequence.]'
+          },
+          {
+            title: 'Computer Folders & "What a weird document!"',
+            category: 'achievement',
+            description:
+              'Inspecting Computer file folders to find secret/weird documents and unlock "What a weird document!". [Unconfirmed fine-grained detail: exact file locations.]'
+          }
+        ],
+        achievementsNote:
+          'Includes achievements such as "You are rich!" and "What a weird document!". [Unconfirmed fine-grained detail: exact total count and trigger edge cases.]'
+      },
+
+      v1_4: {
+        id: 'v1_4',
+        label: 'V1.4',
+        badge: 'Earlier Arc Baseline',
+        sourceScope: 'V1.4 Release (Start of V1.4 -> V1.5 -> V1.6 Progression)',
+        accent: 'sky',
+        summary:
+          'Establishes the foundational Windy 7 desktop environment, Boogle Phrome and Bmail parody apps, Minecoins/BTC/USD economy loop, 1-minute BSOD sequence, Computer file folders, and achievements including "You are rich!" and "What a weird document!"—prior to V1.5’s Aero Glass customization expansion and Windy Donate.',
+        highlights: [
+          'Baseline Windy 7 desktop with Boogle Phrome and Bmail parody apps',
+          'Core Minecoins & BTC/USD economy loop (pre-Windy Donate / V1.5 Aero tuning)',
+          '1-minute BSOD sequence and Computer file folders with secret/weird documents',
+          'Achievements including "You are rich!" and "What a weird document!" (exact V1.4 implementation details: unconfirmed fine-grained detail)'
+        ],
+        steps: [
+          {
+            id: 'v14-s1',
+            phase: 'Phase 1 • V1.4 Desktop & Parody Apps',
+            title: 'Get Familiar with Windy 7, Boogle Phrome & Bmail',
+            category: 'economy',
+            tags: ['v1.4', 'windy 7', 'boogle phrome', 'bmail', 'parody', 'desktop'],
+            summary:
+              'Start on the Windy 7 desktop and learn how Boogle Phrome and Bmail parody apps operate in the V1.4 baseline.',
+            details: [
+              'Launch Boogle Phrome to browse parody web pages and search for apps/files.',
+              'Use Bmail to view or interact with parody email features.',
+              'Note: V1.4 predates V1.5’s expanded Aero Glass theme/opacity/blur customization and Windy Donate; exact V1.4 UI controls are unconfirmed fine-grained details.'
+            ],
+            tip: 'Use V1.4 as your baseline reference to see what changes when moving to V1.5 and V1.6.'
+          },
+          {
+            id: 'v14-s2',
+            phase: 'Phase 2 • Minecoins & BTC/USD Progression',
+            title: 'Mine Minecoins & Track BTC/USD Cash-Outs',
+            category: 'economy',
+            tags: ['v1.4', 'minecoins', 'btc', 'usd', 'cash out', 'you are rich'],
+            summary:
+              'Build your balance by mining Minecoins and handling BTC/USD conversions/cash-outs toward "You are rich!".',
+            details: [
+              'Start mining Minecoins and monitor your BTC/USD balance and cash-out flow.',
+              'Work toward high funds to unlock "You are rich!" (exact V1.4 numerical requirement: unconfirmed fine-grained detail).'
+            ]
+          },
+          {
+            id: 'v14-s3',
+            phase: 'Phase 3 • 1-Minute BSOD Hazard',
+            title: 'Survive the 1-Minute BSOD Sequence',
+            category: 'trap',
+            tags: ['v1.4', 'bsod', '1-minute bsod', 'crash', 'recovery'],
+            summary:
+              'Expect the 1-minute BSOD sequence when a risky action or system crash triggers a blue screen.',
+            details: [
+              'When a 1-minute BSOD triggers, wait out the ~1-minute sequence and observe how the desktop resumes.',
+              'Note: Exact crash triggers and post-BSOD recovery steps in V1.4 are unconfirmed fine-grained details.'
+            ],
+            warning: 'Avoid leaving unsaved or uncashed progress exposed right before testing risky downloads.'
+          },
+          {
+            id: 'v14-s4',
+            phase: 'Phase 4 • Computer Folders & Weird Documents',
+            title: 'Check Computer File Folders for Weird/Secret Documents',
+            category: 'achievement',
+            tags: ['v1.4', 'computer', 'folders', 'weird document', 'secret', 'achievements'],
+            summary:
+              'Explore Computer file folders to find secret or weird documents for "What a weird document!" and check unlocked achievements.',
+            details: [
+              'Open Computer and look through folders for unusual or secret documents.',
+              'Inspect weird documents to unlock "What a weird document!" and check your achievements.'
+            ]
+          }
+        ],
+        mechanics: [
+          {
+            title: 'Boogle Phrome & Bmail Parody Apps',
+            category: 'trap',
+            description:
+              'Core parody browser and mail apps in V1.4. [Unconfirmed fine-grained detail: exact pages, prompts, or shortcuts.]'
+          },
+          {
+            title: 'Minecoins & BTC/USD Economy',
+            category: 'economy',
+            description:
+              'Foundational Minecoins mining and BTC/USD cash-out progression toward "You are rich!". [Unconfirmed fine-grained detail: exact rates/thresholds.]'
+          },
+          {
+            title: '1-Minute BSOD Sequence',
+            category: 'trap',
+            description:
+              '~1-minute BSOD crash sequence present in the V1.4 progression loop. [Unconfirmed fine-grained detail: exact trigger conditions and recovery steps.]'
+          },
+          {
+            title: 'Computer Folders & Secret/Weird Files',
+            category: 'achievement',
+            description:
+              'File folders in Computer containing secret/weird documents tied to "What a weird document!". [Unconfirmed fine-grained detail: exact folder/file names.]'
+          }
+        ],
+        achievementsNote:
+          'Includes achievements such as "You are rich!" and "What a weird document!". [Unconfirmed fine-grained detail: exact total achievement count in V1.4.]'
+      }
+    };
+
+    const COMPARISON_ROWS = [
+      {
+        feature: 'Progression Role (V1.4 -> V1.5 -> V1.6)',
+        v1_6: 'Latest step in the V1.4 -> V1.5 -> V1.6 arc, consolidating Aero Glass, economy/donate, parody apps, BSOD, files, and achievements',
+        v1_5: 'Middle expansion step adding Aero Glass customization (themes, opacity, blur) and Windy Donate',
+        v1_4: 'Earlier baseline establishing the core Windy 7 loop prior to V1.5 Aero tuning and Windy Donate'
+      },
+      {
+        feature: 'Aero Glass (Themes, Opacity & Blur)',
+        v1_6: 'Carries V1.5 Aero Glass theme, opacity, and blur controls forward [Unconfirmed fine-grained detail: exact presets/bounds]',
+        v1_5: 'Adds Aero Glass theme, opacity, and blur customization [Unconfirmed fine-grained detail: exact preset/slider options]',
+        v1_4: 'Baseline Aero styling prior to V1.5 theme/opacity/blur customization [Unconfirmed fine-grained detail: exact V1.4 glass controls]'
+      },
+      {
+        feature: 'Minecoins, BTC/USD & Windy Donate',
+        v1_6: 'Minecoins mining, BTC/USD conversion/cash-out, and Windy Donate continuation [Unconfirmed fine-grained detail: exact rates/tiers]',
+        v1_5: 'Minecoins & BTC/USD economy paired with newly added Windy Donate [Unconfirmed fine-grained detail: exact mechanics]',
+        v1_4: 'Core Minecoins & BTC/USD economy loop (before Windy Donate) [Unconfirmed fine-grained detail: exact rates/cash-out flow]'
+      },
+      {
+        feature: 'Boogle Phrome & Bmail Parody Apps',
+        v1_6: 'Parody browser & mail apps in V1.6 [Unconfirmed fine-grained detail: exact menus/interactions]',
+        v1_5: 'Parody browser & mail apps in V1.5 [Unconfirmed fine-grained detail: exact menus/interactions]',
+        v1_4: 'Parody browser & mail apps in V1.4 [Unconfirmed fine-grained detail: exact menus/interactions]'
+      },
+      {
+        feature: '1-Minute BSOD Sequence',
+        v1_6: '~1-minute BSOD sequence on crash/hazard triggers [Unconfirmed fine-grained detail: exact recovery steps]',
+        v1_5: '~1-minute BSOD sequence on crash/hazard triggers [Unconfirmed fine-grained detail: exact recovery steps]',
+        v1_4: '~1-minute BSOD sequence on crash/hazard triggers [Unconfirmed fine-grained detail: exact recovery steps]'
+      },
+      {
+        feature: 'Computer Folders & Achievements ("You are rich!", "What a weird document!")',
+        v1_6: 'Computer file folders with secret/weird documents; includes "You are rich!" and "What a weird document!" [Unconfirmed fine-grained detail: exact counts/triggers]',
+        v1_5: 'Computer file folders with secret/weird documents; includes "You are rich!" and "What a weird document!" [Unconfirmed fine-grained detail: exact counts/triggers]',
+        v1_4: 'Computer file folders with secret/weird documents; includes "You are rich!" and "What a weird document!" [Unconfirmed fine-grained detail: exact counts/triggers]'
+      }
+    ];
+
+    // Persistent State (default active tab: V1.6)
+    const STORAGE_KEY = 'windy7_tutorial_v1_6_to_v1_4_state_v1';
+    let appState = {
+      activeView: 'v1_6', // 'v1_6' | 'v1_5' | 'v1_4' | 'compare'
+      checkedSteps: {},   // { [stepId]: boolean }
+      searchQuery: '',
+      categoryFilter: 'all' // 'all' | 'economy' | 'trap' | 'recovery' | 'achievement'
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            activeView: parsed.activeView || 'v1_6',
+            checkedSteps: parsed.checkedSteps || {}
+          };
+        }
+      } catch (err) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function showToast(message, tone = 'info') {
+      const toast = document.getElementById('statusToast');
+      const textEl = document.getElementById('statusToastText');
+      if (!toast || !textEl) return;
+
+      const styles = {
+        info: 'bg-sky-950/85 border-sky-500/40 text-sky-200',
+        success: 'bg-emerald-950/85 border-emerald-500/40 text-emerald-200',
+        warn: 'bg-amber-950/85 border-amber-500/40 text-amber-200'
+      };
+
+      toast.className = `rounded-xl px-4 py-3 text-sm font-medium border flex items-center justify-between gap-3 ${styles[tone] || styles.info}`;
+      textEl.textContent = message;
+      toast.classList.remove('hidden');
+    }
+
+    function hideToast() {
+      const toast = document.getElementById('statusToast');
+      if (toast) toast.classList.add('hidden');
+    }
+
+    function setActiveView(viewId) {
+      appState.activeView = viewId;
+      saveState();
+      updateTabStyles();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateTabStyles() {
+      const views = ['v1_6', 'v1_5', 'v1_4', 'compare'];
+      views.forEach((v) => {
+        const btn = document.getElementById(`tab-${v}`);
+        if (!btn) return;
+        const isSelected = appState.activeView === v;
+        btn.setAttribute('aria-selected', String(isSelected));
+        if (isSelected) {
+          btn.className =
+            'view-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap border bg-sky-500/20 text-sky-200 border-sky-400/50 shadow-sm shadow-sky-500/20';
+        } else {
+          btn.className =
+            'view-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap border bg-slate-900/60 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700';
+        }
+      });
+    }
+
+    function toggleStep(stepId) {
+      appState.checkedSteps[stepId] = !appState.checkedSteps[stepId];
+      saveState();
+      render();
+    }
+
+    function resetCurrentProgress() {
+      const ver = VERSION_DATA[appState.activeView];
+      if (!ver) return;
+      ver.steps.forEach((s) => {
+        delete appState.checkedSteps[s.id];
+      });
+      saveState();
+      render();
+      showToast(`Reset checklist progress for ${ver.label}.`, 'info');
+    }
+
+    function resetAllProgress() {
+      appState.checkedSteps = {};
+      saveState();
+      render();
+      showToast('Cleared all tutorial step checklists across V1.6, V1.5, and V1.4.', 'warn');
+    }
+
+    function handleSearchInput(value) {
+      appState.searchQuery = value;
+      saveState();
+      renderFilteredSectionsOnly();
+    }
+
+    function setCategoryFilter(cat) {
+      appState.categoryFilter = cat;
+      saveState();
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function matchesFilter(item) {
+      const q = (appState.searchQuery || '').trim().toLowerCase();
+      const cat = appState.categoryFilter || 'all';
+      const matchesCat = cat === 'all' || item.category === cat;
+      if (!matchesCat) return false;
+      if (!q) return true;
+
+      const haystack = [
+        item.title,
+        item.summary || '',
+        item.description || '',
+        item.phase || '',
+        ...(item.details || []),
+        ...(item.tags || [])
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      return haystack.includes(q);
+    }
+
+    function renderVersionGuide(ver) {
+      const completedCount = ver.steps.filter((s) => !!appState.checkedSteps[s.id]).length;
+      const totalCount = ver.steps.length;
+      const pct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+
+      const filteredSteps = ver.steps.filter(matchesFilter);
+      const filteredMechanics = ver.mechanics.filter(matchesFilter);
+
+      const categories = [
+        { id: 'all', label: 'All Topics' },
+        { id: 'economy', label: 'Aero & Economy' },
+        { id: 'trap', label: 'Parody Apps & BSOD' },
+        { id: 'recovery', label: 'Computer Folders' },
+        { id: 'achievement', label: 'Achievements' }
+      ];
+
+      return `
+        <!-- Version Hero Banner -->
+        <section class="glass-panel rounded-2xl p-5 sm:p-7 border border-slate-700/70">
+          <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+            <div class="space-y-3 max-w-3xl">
+              <div class="flex items-center flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">
+                  ${escapeHtml(ver.label)} Walkthrough
+                </span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
+                  ${escapeHtml(ver.badge)}
+                </span>
+                <span class="text-xs font-mono text-slate-400">
+                  ${escapeHtml(ver.sourceScope)}
+                </span>
+              </div>
+
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                Windy 7 Simulator (${escapeHtml(ver.label)}) Step-by-Step Guide
+              </h2>
+
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                ${escapeHtml(ver.summary)}
+              </p>
+
+              <!-- Key Highlights -->
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                ${ver.highlights
+                  .map(
+                    (h) => `
+                  <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-200 bg-slate-900/55 rounded-xl p-2.5 border border-slate-800/80">
+                    <span class="mt-0.5 w-4 h-4 rounded-full bg-sky-500/20 text-sky-300 flex items-center justify-center text-[10px] font-bold shrink-0">✓</span>
+                    <span>${escapeHtml(h)}</span>
+                  </li>`
+                  )
+                  .join('')}
+              </ul>
+            </div>
+
+            <!-- Interactive Progress Card -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 lg:w-80 shrink-0 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  Walkthrough Progress
+                </span>
+                <span class="text-sm font-mono font-bold text-sky-300">${pct}%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                <div
+                  class="h-full rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400 transition-all duration-300"
+                  style="width: ${pct}%"
+                ></div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>${completedCount} of ${totalCount} steps completed</span>
+                <button
+                  type="button"
+                  onclick="resetCurrentProgress()"
+                  class="text-slate-300 hover:text-rose-300 underline underline-offset-2 transition"
+                >
+                  Reset
+                </button>
+              </div>
+              <div class="pt-2 border-t border-slate-800 text-xs text-slate-400 leading-relaxed">
+                ${escapeHtml(ver.achievementsNote)}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Search & Filter Bar -->
+        <section class="glass-panel rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+            <input
+              id="tutorialSearchInput"
+              type="text"
+              value="${escapeHtml(appState.searchQuery)}"
+              oninput="handleSearchInput(this.value)"
+              placeholder="Filter steps & mechanics (e.g., Aero, Minecoins, BTC/USD, Windy Donate, Boogle, Bmail, BSOD, rich, weird)..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400"
+            />
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+            ${categories
+              .map((c) => {
+                const active = appState.categoryFilter === c.id;
+                return `
+                  <button
+                    type="button"
+                    onclick="setCategoryFilter('${c.id}')"
+                    class="px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap border transition ${
+                      active
+                        ? 'bg-sky-500/20 text-sky-200 border-sky-400/50'
+                        : 'bg-slate-900/70 text-slate-400 border-slate-800 hover:text-slate-200'
+                    }"
+                  >
+                    ${escapeHtml(c.label)}
+                  </button>`;
+              })
+              .join('')}
+          </div>
+        </section>
+
+        <!-- Dynamic Filterable Results Container -->
+        <div id="filteredSections" class="space-y-8">
+          ${renderFilteredSectionsHtml(ver, filteredSteps, filteredMechanics)}
+        </div>
+      `;
+    }
+
+    function renderFilteredSectionsHtml(ver, filteredSteps, filteredMechanics) {
+      return `
+        <!-- Step-by-Step Checklist -->
+        <section class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-white">Step-by-Step Walkthrough Checklist</h3>
+              <p class="text-xs sm:text-sm text-slate-400">
+                Click any step card or checkbox to mark your progress as you play ${escapeHtml(ver.label)}.
+              </p>
+            </div>
+            <span class="text-xs font-mono text-slate-400">
+              Showing ${filteredSteps.length} of ${ver.steps.length} steps
+            </span>
+          </div>
+
+          ${
+            filteredSteps.length === 0
+              ? `
+              <div class="glass-card rounded-2xl p-8 text-center space-y-2">
+                <p class="text-slate-300 font-medium">No steps match your current search or filter.</p>
+                <button
+                  type="button"
+                  onclick="appState.searchQuery=''; appState.categoryFilter='all'; saveState(); render();"
+                  class="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/40 hover:bg-sky-500/30 transition"
+                >
+                  Clear Filters
+                </button>
+              </div>`
+              : `
+              <div class="grid grid-cols-1 gap-4">
+                ${filteredSteps
+                  .map((step, idx) => {
+                    const checked = !!appState.checkedSteps[step.id];
+                    return `
+                    <article
+                      class="glass-card rounded-2xl p-5 sm:p-6 ${
+                        checked ? 'border-emerald-500/40 bg-emerald-950/15' : ''
+                      }"
+                    >
+                      <div class="flex items-start gap-4">
+                        <button
+                          type="button"
+                          aria-pressed="${checked}"
+                          onclick="toggleStep('${step.id}')"
+                          class="mt-0.5 w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition ${
+                            checked
+                              ? 'bg-emerald-500 border-emerald-400 text-slate-950 font-bold'
+                              : 'bg-slate-900/90 border-slate-600 hover:border-sky-400 text-transparent'
+                          }"
+                          title="${checked ? 'Mark step incomplete' : 'Mark step complete'}"
+                        >
+                          ✓
+                        </button>
+
+                        <div class="flex-1 min-w-0 space-y-2.5">
+                          <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-sky-400">
+                              ${escapeHtml(step.phase)} • Step ${idx + 1}
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium capitalize bg-slate-800 text-slate-300 border border-slate-700">
+                              ${escapeHtml(step.category)}
+                            </span>
+                          </div>
+
+                          <h4
+                            onclick="toggleStep('${step.id}')"
+                            class="text-lg font-bold cursor-pointer transition ${
+                              checked ? 'line-through text-slate-400' : 'text-white hover:text-sky-300'
+                            }"
+                          >
+                            ${escapeHtml(step.title)}
+                          </h4>
+
+                          <p class="text-sm text-slate-300 leading-relaxed">
+                            ${escapeHtml(step.summary)}
+                          </p>
+
+                          <ul class="space-y-1.5 pt-1">
+                            ${step.details
+                              .map(
+                                (d) => `
+                              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
+                                <span class="text-sky-400 font-bold mt-0.5">•</span>
+                                <span>${escapeHtml(d)}</span>
+                              </li>`
+                              )
+                              .join('')}
+                          </ul>
+
+                          ${
+                            step.warning
+                              ? `
+                              <div class="mt-3 rounded-xl p-3 bg-amber-500/10 border border-amber-400/30 text-amber-200 text-xs sm:text-sm flex items-start gap-2.5">
+                                <span class="font-bold shrink-0">⚠️ Watch Out:</span>
+                                <span>${escapeHtml(step.warning)}</span>
+                              </div>`
+                              : ''
+                          }
+
+                          ${
+                            step.tip
+                              ? `
+                              <div class="mt-2 rounded-xl p-3 bg-sky-500/10 border border-sky-400/30 text-sky-200 text-xs sm:text-sm flex items-start gap-2.5">
+                                <span class="font-bold shrink-0">💡 Pro Tip:</span>
+                                <span>${escapeHtml(step.tip)}</span>
+                              </div>`
+                              : ''
+                          }
+                        </div>
+                      </div>
+                    </article>`;
+                  })
+                  .join('')}
+              </div>`
+          }
+        </section>
+
+        <!-- Key Mechanics & Reference Cards -->
+        <section class="space-y-4">
+          <div>
+            <h3 class="text-xl font-bold text-white">Core Mechanics &amp; Systems (${escapeHtml(ver.label)})</h3>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Quick reference for desktop styling, parody apps, economy, 1-minute BSOD, Computer folders, and achievements.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${filteredMechanics
+              .map(
+                (m) => `
+              <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono uppercase bg-slate-800 text-sky-300 border border-slate-700">
+                      ${escapeHtml(m.category)}
+                    </span>
+                  </div>
+                  <h4 class="text-base font-bold text-white">${escapeHtml(m.title)}</h4>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(m.description)}</p>
+                </div>
+              </div>`
+              )
+              .join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderFilteredSectionsOnly() {
+      const ver = VERSION_DATA[appState.activeView];
+      const container = document.getElementById('filteredSections');
+      if (!ver || !container) {
+        render();
+        return;
+      }
+      const filteredSteps = ver.steps.filter(matchesFilter);
+      const filteredMechanics = ver.mechanics.filter(matchesFilter);
+      container.innerHTML = renderFilteredSectionsHtml(ver, filteredSteps, filteredMechanics);
+    }
+
+    function renderComparisonView() {
+      return `
+        <section class="glass-panel rounded-2xl p-5 sm:p-7 border border-slate-700/70 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-violet-500/20 text-violet-300 border border-violet-400/30">
+                Side-by-Side Changelog
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">
+                Compare V1.6 vs. V1.5 vs. V1.4
+              </h2>
+              <p class="text-sm text-slate-300 mt-1 max-w-3xl">
+                Review the V1.4 -> V1.5 -> V1.6 progression across Aero Glass tuning, Minecoins/BTC/USD &amp; Windy Donate, Boogle Phrome &amp; Bmail parody apps, 1-minute BSOD sequences, Computer folders, and achievements. Unconfirmed fine-grained details are explicitly labeled.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="setActiveView('v1_6')"
+                class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 hover:bg-emerald-500/30 transition"
+              >
+                Open V1.6 Guide
+              </button>
+            </div>
+          </div>
+
+          <!-- Highlight Cards for V1.6, V1.5 & V1.4 -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <div class="glass-card rounded-2xl p-4 space-y-1.5 border-emerald-500/30">
+              <div class="text-xs font-mono font-bold text-emerald-400">V1.6 LATEST IN ARC</div>
+              <h3 class="font-bold text-white">Full V1.4–V1.6 Progression</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Brings together Aero Glass themes/opacity/blur, Minecoins/BTC/USD &amp; Windy Donate, Boogle Phrome &amp; Bmail parody apps, 1-minute BSOD, Computer folders, and achievements like "You are rich!" and "What a weird document!".
+              </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 space-y-1.5">
+              <div class="text-xs font-mono font-bold text-indigo-400">V1.5 EXPANSION</div>
+              <h3 class="font-bold text-white">Aero Tuning &amp; Windy Donate</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Adds Aero Glass theme, opacity, and blur customization plus the Windy Donate app alongside Minecoins/BTC/USD progression, parody apps, 1-minute BSOD, and Computer file folders.
+              </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 space-y-1.5">
+              <div class="text-xs font-mono font-bold text-sky-400">V1.4 BASELINE</div>
+              <h3 class="font-bold text-white">Core Loop &amp; 1-Minute BSOD</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Establishes the Windy 7 desktop, Boogle Phrome &amp; Bmail parody apps, Minecoins/BTC/USD economy, 1-minute BSOD sequence, Computer file folders, and key achievements before V1.5’s Aero &amp; Donate additions.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Comparison Table -->
+        <section class="glass-panel rounded-2xl overflow-hidden border border-slate-700/70">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-900/90 border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400">
+                  <th class="py-3.5 px-4 font-semibold min-w-[180px]">Feature / Mechanic</th>
+                  <th class="py-3.5 px-4 font-semibold min-w-[240px] text-emerald-300">V1.6</th>
+                  <th class="py-3.5 px-4 font-semibold min-w-[220px] text-indigo-300">V1.5</th>
+                  <th class="py-3.5 px-4 font-semibold min-w-[220px] text-sky-300">V1.4</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+                ${COMPARISON_ROWS.map(
+                  (row) => `
+                  <tr class="hover:bg-slate-800/35 transition">
+                    <td class="py-3.5 px-4 font-semibold text-white align-top">${escapeHtml(row.feature)}</td>
+                    <td class="py-3.5 px-4 text-slate-200 align-top leading-relaxed">${escapeHtml(row.v1_6)}</td>
+                    <td class="py-3.5 px-4 text-slate-300 align-top leading-relaxed">${escapeHtml(row.v1_5)}</td>
+                    <td class="py-3.5 px-4 text-slate-300 align-top leading-relaxed">${escapeHtml(row.v1_4)}</td>
+                  </tr>`
+                ).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      updateTabStyles();
+      const contentEl = document.getElementById('appContent');
+      if (!contentEl) return;
+
+      if (appState.activeView === 'compare') {
+        contentEl.innerHTML = renderComparisonView();
+      } else {
+        const ver = VERSION_DATA[appState.activeView] || VERSION_DATA.v1_6;
+        contentEl.innerHTML = renderVersionGuide(ver);
+      }
+    }
+
+    // Initialize application on DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      render();
+    });
+  </script>
+</body>
+</html>

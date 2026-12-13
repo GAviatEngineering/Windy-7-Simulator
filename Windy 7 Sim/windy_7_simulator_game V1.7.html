@@ -1,0 +1,3124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windy 7 Simulator — Free Smart AI Trap</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Segoe UI', 'Inter', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0b192c;
+    }
+
+    /* Windy 7 Harmony-inspired wallpaper */
+    .win7-wallpaper {
+      background:
+        radial-gradient(circle at 22% 78%, rgba(88, 214, 255, 0.55) 0%, rgba(15, 118, 196, 0.25) 32%, transparent 60%),
+        radial-gradient(circle at 76% 35%, rgba(126, 232, 255, 0.45) 0%, rgba(20, 92, 168, 0.2) 38%, transparent 65%),
+        linear-gradient(155deg, #092547 0%, #0d4b86 38%, #1679be 68%, #0b3b6e 100%);
+      position: relative;
+    }
+
+    .win7-wallpaper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 65% 32% at 32% 68%, rgba(255, 255, 255, 0.22), transparent 70%),
+        radial-gradient(ellipse 50% 24% at 72% 52%, rgba(164, 240, 255, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .win7-safemode-wallpaper {
+      background: #05070a !important;
+    }
+
+    .win7-safemode-wallpaper::before {
+      display: none !important;
+    }
+
+    /* Customizable Windy 7 Aero Glass Themes */
+    .aero-theme-ocean .aero-taskbar {
+      background: linear-gradient(
+        180deg,
+        rgba(173, 216, 247, 0.65) 0%,
+        rgba(84, 143, 196, 0.74) 4%,
+        rgba(30, 74, 118, 0.86) 48%,
+        rgba(14, 41, 71, 0.94) 51%,
+        rgba(20, 56, 94, 0.96) 94%,
+        rgba(116, 179, 230, 0.52) 100%
+      );
+    }
+    .aero-theme-ocean .aero-window {
+      background: linear-gradient(
+        180deg,
+        rgba(165, 212, 248, 0.84) 0%,
+        rgba(64, 124, 182, 0.92) 28px,
+        rgba(35, 82, 132, 0.96) 36px,
+        rgba(24, 58, 96, 0.98) 100%
+      );
+    }
+
+    .aero-theme-emerald .aero-taskbar {
+      background: linear-gradient(
+        180deg,
+        rgba(167, 243, 208, 0.65) 0%,
+        rgba(52, 168, 120, 0.76) 4%,
+        rgba(16, 94, 66, 0.88) 48%,
+        rgba(8, 56, 39, 0.95) 51%,
+        rgba(12, 74, 52, 0.96) 94%,
+        rgba(110, 231, 183, 0.5) 100%
+      );
+    }
+    .aero-theme-emerald .aero-window {
+      background: linear-gradient(
+        180deg,
+        rgba(167, 243, 208, 0.84) 0%,
+        rgba(29, 138, 98, 0.92) 28px,
+        rgba(15, 86, 60, 0.96) 36px,
+        rgba(10, 58, 40, 0.98) 100%
+      );
+    }
+
+    .aero-theme-violet .aero-taskbar {
+      background: linear-gradient(
+        180deg,
+        rgba(221, 214, 254, 0.65) 0%,
+        rgba(124, 92, 214, 0.76) 4%,
+        rgba(76, 43, 148, 0.88) 48%,
+        rgba(44, 22, 94, 0.95) 51%,
+        rgba(60, 32, 122, 0.96) 94%,
+        rgba(196, 181, 253, 0.5) 100%
+      );
+    }
+    .aero-theme-violet .aero-window {
+      background: linear-gradient(
+        180deg,
+        rgba(221, 214, 254, 0.84) 0%,
+        rgba(109, 74, 198, 0.92) 28px,
+        rgba(66, 38, 134, 0.96) 36px,
+        rgba(43, 24, 92, 0.98) 100%
+      );
+    }
+
+    .aero-theme-crimson .aero-taskbar {
+      background: linear-gradient(
+        180deg,
+        rgba(254, 205, 211, 0.65) 0%,
+        rgba(204, 68, 92, 0.76) 4%,
+        rgba(132, 28, 48, 0.88) 48%,
+        rgba(84, 14, 28, 0.95) 51%,
+        rgba(108, 20, 38, 0.96) 94%,
+        rgba(253, 164, 175, 0.5) 100%
+      );
+    }
+    .aero-theme-crimson .aero-window {
+      background: linear-gradient(
+        180deg,
+        rgba(254, 205, 211, 0.84) 0%,
+        rgba(182, 54, 78, 0.92) 28px,
+        rgba(116, 24, 42, 0.96) 36px,
+        rgba(78, 14, 28, 0.98) 100%
+      );
+    }
+
+    .aero-glass-off .aero-taskbar,
+    .aero-glass-off .aero-window,
+    .aero-glass-off .aero-startmenu {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+
+    .aero-taskbar {
+      position: fixed !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      height: 40px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      z-index: 120 !important;
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border-top: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 -2px 14px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.48);
+    }
+
+    .aero-taskbar.taskbar-bsod-hidden {
+      display: none !important;
+    }
+
+    .aero-startmenu {
+      background: linear-gradient(
+        180deg,
+        rgba(128, 185, 232, 0.78) 0%,
+        rgba(34, 79, 126, 0.94) 6%,
+        rgba(18, 46, 79, 0.97) 100%
+      );
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.58);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .aero-window {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .start-orb {
+      width: 44px;
+      height: 44px;
+      margin-top: -3px;
+      margin-left: 4px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 50% 22%, #a8eeff 0%, #2a9be4 42%, #0d4b82 78%, #07223e 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.78);
+      box-shadow:
+        0 0 12px rgba(96, 212, 255, 0.75),
+        inset 0 2px 4px rgba(255, 255, 255, 0.85),
+        inset 0 -4px 7px rgba(3, 18, 38, 0.9);
+      transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 125;
+    }
+
+    .start-orb:hover {
+      filter: brightness(1.15);
+      box-shadow:
+        0 0 18px rgba(145, 232, 255, 0.95),
+        inset 0 2px 5px rgba(255, 255, 255, 0.9),
+        inset 0 -4px 7px rgba(3, 18, 38, 0.9);
+    }
+
+    .start-orb:active {
+      transform: scale(0.95);
+    }
+
+    .win7-flag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 8px);
+      grid-template-rows: repeat(2, 8px);
+      gap: 2px;
+      transform: rotate(-8deg) skewX(-6deg);
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
+    }
+
+    .taskbar-btn {
+      height: 32px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.08) 49%,
+        rgba(12, 34, 60, 0.22) 51%,
+        rgba(255, 255, 255, 0.12) 100%
+      );
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 1px 2px rgba(0, 0, 0, 0.35);
+      transition: all 0.12s ease;
+      cursor: pointer;
+    }
+
+    .taskbar-btn:hover,
+    .taskbar-btn.active-app {
+      border-color: rgba(255, 255, 255, 0.8);
+      background: linear-gradient(
+        180deg,
+        rgba(220, 244, 255, 0.56) 0%,
+        rgba(130, 202, 252, 0.36) 49%,
+        rgba(56, 138, 212, 0.42) 51%,
+        rgba(176, 228, 255, 0.44) 100%
+      );
+      box-shadow:
+        inset 0 0 14px rgba(235, 250, 255, 0.78),
+        0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .tray-divider {
+      width: 1px;
+      height: 24px;
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    }
+
+    .show-desktop-nub {
+      width: 13px;
+      height: 100%;
+      border-left: 1px solid rgba(255, 255, 255, 0.45);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
+      box-shadow: inset 1px 0 0 rgba(0, 0, 0, 0.35);
+      transition: background 0.12s ease;
+    }
+
+    .show-desktop-nub:hover {
+      background: linear-gradient(180deg, rgba(185, 232, 255, 0.48), rgba(110, 190, 245, 0.28));
+    }
+
+    .desktop-icon {
+      width: 84px;
+      padding: 6px 4px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .desktop-icon:hover {
+      background: rgba(145, 214, 255, 0.22);
+      border-color: rgba(190, 235, 255, 0.45);
+    }
+
+    .desktop-icon-label {
+      color: #ffffff;
+      font-size: 11.5px;
+      line-height: 1.2;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 6px rgba(0, 0, 0, 0.85);
+      margin-top: 4px;
+      word-break: break-word;
+    }
+
+    @keyframes shakeLocked {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-4px); }
+      40% { transform: translateX(4px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+
+    .shake-locked {
+      animation: shakeLocked 0.28s ease;
+    }
+
+    @keyframes glitchJitter {
+      0% { transform: translate(0, 0) skewX(0deg); filter: hue-rotate(0deg); }
+      20% { transform: translate(-4px, 2px) skewX(-2deg); filter: hue-rotate(45deg) contrast(1.2); }
+      40% { transform: translate(5px, -3px) skewX(2.5deg); filter: hue-rotate(-55deg) saturate(1.5); }
+      60% { transform: translate(-3px, -2px) skewX(-1.5deg); filter: invert(0.08); }
+      80% { transform: translate(4px, 3px) skewX(1.5deg); filter: hue-rotate(90deg); }
+      100% { transform: translate(0, 0) skewX(0deg); filter: hue-rotate(0deg); }
+    }
+
+    .virus-glitch-active {
+      animation: glitchJitter 0.32s infinite;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.25);
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.55);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="overflow-hidden aero-theme-ocean">
+  <div id="desktop-root" class="win7-wallpaper w-full h-full relative select-none overflow-hidden">
+
+    <!-- Universal Achievement Toast -->
+    <div id="achievement-toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[200] w-[92vw] max-w-md rounded-2xl bg-slate-950/95 border-2 border-amber-400 text-white p-3.5 shadow-2xl flex items-center gap-3">
+      <div id="achievement-toast-icon" class="w-11 h-11 rounded-xl bg-amber-400/20 border border-amber-300/60 flex items-center justify-center text-amber-300 text-xl shrink-0">
+        <i class="fa-solid fa-trophy"></i>
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Achievement Unlocked!</div>
+        <div id="achievement-toast-title" class="text-sm font-bold text-white truncate">Achievement Name</div>
+        <div id="achievement-toast-desc" class="text-xs text-slate-300 leading-snug mt-0.5">Description</div>
+      </div>
+    </div>
+
+    <!-- Top-Right Status Pill -->
+    <div class="fixed top-3 right-3 z-30 flex flex-wrap items-center justify-end gap-2 max-w-[92vw]">
+      <div id="mode-badge" class="bg-sky-950/85 text-sky-200 border border-sky-400/40 rounded-lg px-2.5 py-1.5 text-xs font-semibold shadow-lg backdrop-blur-md flex items-center gap-1.5">
+        <i class="fa-solid fa-window-maximize text-sky-300"></i>
+        <span>Windy 7 Home Premium</span>
+      </div>
+      <div class="bg-slate-950/85 text-white border border-white/20 rounded-lg px-3 py-1.5 text-xs shadow-lg backdrop-blur-md flex items-center gap-2">
+        <i class="fa-solid fa-landmark text-emerald-400"></i>
+        <span class="text-slate-300">Bank:</span>
+        <span id="hud-bank" class="font-mono font-bold text-emerald-400">$1,000.00</span>
+      </div>
+      <div class="bg-slate-950/85 text-white border border-white/20 rounded-lg px-3 py-1.5 text-xs shadow-lg backdrop-blur-md flex items-center gap-2">
+        <i class="fa-solid fa-coins text-amber-400"></i>
+        <span class="text-slate-300">Minecoins:</span>
+        <span id="hud-minecoins" class="font-mono font-bold text-amber-300">0.0000 MC</span>
+      </div>
+      <button
+        id="btn-quick-restart"
+        type="button"
+        onclick="fullFreshRestart()"
+        class="bg-rose-600/90 hover:bg-rose-500 text-white border border-rose-300/40 rounded-lg px-2.5 py-1.5 text-xs font-semibold shadow-lg transition cursor-pointer flex items-center gap-1.5"
+      >
+        <i class="fa-solid fa-rotate-left"></i>
+        <span>Fresh Restart</span>
+      </button>
+    </div>
+
+    <!-- Safe Mode Banner -->
+    <div id="safemode-banner" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-30 bg-amber-950/90 border border-amber-400/60 text-amber-200 px-4 py-1.5 rounded-lg text-xs font-mono shadow-xl flex items-center gap-2">
+      <i class="fa-solid fa-shield-halved text-amber-400"></i>
+      <span>SAFE MODE — Networking Active • Recover Bank &amp; MacroFlash Defender to Return to Normal</span>
+    </div>
+
+    <!-- McCoffee Real-Time Protection Toast -->
+    <div id="mccoffee-toast" class="hidden fixed top-14 right-3 z-[75] w-80 max-w-[92vw] bg-red-950/95 border-2 border-red-400 text-white rounded-xl p-3.5 shadow-2xl">
+      <div class="flex items-start gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-red-600 flex items-center justify-center shrink-0 text-white font-bold shadow">
+          <i class="fa-solid fa-shield-virus text-lg"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="text-xs font-bold uppercase tracking-wide text-red-200">McCoffee Antivirus Protected PC!</div>
+          <p id="mccoffee-toast-text" class="text-xs text-red-100 mt-1 leading-relaxed">
+            Threat <strong>Smart AI.exe</strong> was automatically quarantined. Do you want to delete 'Smart AI.exe'?
+          </p>
+          <div id="mccoffee-delete-actions" class="flex items-center gap-2 mt-2.5">
+            <button type="button" onclick="resolveMcCoffeeDelete(true)" class="px-2.5 py-1 rounded bg-red-500 hover:bg-red-400 text-white text-xs font-semibold cursor-pointer">
+              Yes, Delete It
+            </button>
+            <button type="button" onclick="resolveMcCoffeeDelete(false)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-white/20 text-xs font-semibold cursor-pointer">
+              No, Keep Quarantined
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Icons -->
+    <div id="desktop-icons" class="p-3 sm:p-4 grid grid-cols-2 sm:grid-cols-1 gap-2 w-fit max-h-[calc(100vh-56px)] content-start relative z-10">
+      <div class="desktop-icon" onclick="openExplorerTo('my-pc')">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-b from-sky-200 via-sky-500 to-blue-800 flex items-center justify-center shadow-md border border-white/60">
+          <i class="fa-solid fa-desktop text-white text-lg drop-shadow"></i>
+        </div>
+        <span class="desktop-icon-label">My PC</span>
+      </div>
+
+      <div class="desktop-icon" onclick="openExplorerTo('files')">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-b from-yellow-200 via-amber-400 to-amber-600 flex items-center justify-center shadow-md border border-white/60">
+          <i class="fa-solid fa-folder text-amber-950 text-lg drop-shadow"></i>
+        </div>
+        <span class="desktop-icon-label">Computer Files</span>
+      </div>
+
+      <div class="desktop-icon" onclick="handleLockedClick(this, 'Recycle Bin')">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-b from-slate-200 via-slate-400 to-slate-700 flex items-center justify-center shadow-md border border-white/60">
+          <i class="fa-solid fa-trash-can text-slate-900 text-lg drop-shadow"></i>
+        </div>
+        <span class="desktop-icon-label">Recycle Bin</span>
+      </div>
+
+      <div class="desktop-icon" onclick="openApp('chrome')">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-500 via-amber-400 to-emerald-500 p-0.5 flex items-center justify-center shadow-lg border border-white/80">
+          <div class="w-full h-full rounded-full bg-white flex items-center justify-center">
+            <div class="w-4 h-4 rounded-full bg-sky-500 border-2 border-white shadow-inner"></div>
+          </div>
+        </div>
+        <span class="desktop-icon-label">Boogle Phrome</span>
+      </div>
+
+      <div class="desktop-icon" onclick="openApp('minecoins')">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-b from-amber-200 via-amber-500 to-orange-700 flex items-center justify-center shadow-lg border-2 border-amber-100/80">
+          <i class="fa-solid fa-coins text-white text-lg drop-shadow"></i>
+        </div>
+        <span class="desktop-icon-label">Minecoins Miner</span>
+      </div>
+
+      <div id="icon-safe-settings" class="desktop-icon" onclick="openApp('settings')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-sky-200 via-blue-600 to-indigo-900 flex items-center justify-center shadow-lg border border-white/60">
+          <i class="fa-solid fa-sliders text-white text-lg drop-shadow"></i>
+        </div>
+        <span class="desktop-icon-label">Settings</span>
+      </div>
+
+      <div class="desktop-icon" onclick="fullFreshRestart()">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-b from-rose-300 via-rose-600 to-red-900 flex items-center justify-center shadow-lg border border-white/60">
+          <i class="fa-solid fa-rotate-left text-white text-lg drop-shadow"></i>
+        </div>
+        <span class="desktop-icon-label">Fresh Restart</span>
+      </div>
+    </div>
+
+    <!-- WINDOW: SETTINGS -->
+    <div
+      id="win-settings"
+      data-app="settings"
+      class="aero-window hidden fixed top-12 left-4 sm:left-24 w-[calc(100vw-2rem)] sm:w-[540px] max-w-[94vw] max-h-[calc(100vh-52px)] rounded-xl flex flex-col overflow-hidden z-40"
+      onmousedown="focusWindow('win-settings')"
+    >
+      <div class="win-drag-handle h-8 px-3 flex items-center justify-between cursor-move select-none shrink-0">
+        <div class="flex items-center gap-2 text-white text-xs font-semibold">
+          <i class="fa-solid fa-gear text-cyan-300"></i>
+          <span>Control Panel — All Control Panel Items</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" onclick="minimizeApp('settings')" class="w-6 h-5 rounded bg-white/15 hover:bg-white/30 text-white text-xs flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-minus text-[10px]"></i>
+          </button>
+          <button type="button" onclick="closeApp('settings')" class="w-7 h-5 rounded bg-rose-600/80 hover:bg-rose-500 text-white text-xs flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Classic Windows 7 Control Panel Address Bar -->
+      <div class="bg-[#eef3fa] border-b border-slate-300 px-3 py-1.5 flex items-center justify-between text-[11px] text-[#1e395b] shrink-0">
+        <div class="flex items-center gap-1.5 font-medium">
+          <i class="fa-solid fa-sliders text-[#0066cc]"></i>
+          <span>Control Panel ▸ Appearance &amp; Security</span>
+        </div>
+        <span class="text-slate-500">Adjust your computer's settings</span>
+      </div>
+
+      <div class="bg-[#f0f4f9] text-slate-900 p-4 space-y-3.5 text-xs overflow-y-auto custom-scroll">
+        <div class="rounded border border-[#9db8d9] bg-white p-3.5 space-y-3 shadow-2xs">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+            <span class="font-bold text-sm flex items-center gap-2 text-[#003399]">
+              <i class="fa-solid fa-wand-magic-sparkles text-[#0066cc]"></i>
+              <span>Personalization — Aero Window &amp; Taskbar Color</span>
+            </span>
+            <span id="aero-active-theme-label" class="text-[11px] font-mono text-[#0066cc] font-semibold">Ocean Blue</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button type="button" onclick="setAeroTheme('ocean', 'Ocean Blue')" class="px-2.5 py-2 rounded border border-sky-700 bg-sky-700 hover:bg-sky-600 text-white font-semibold cursor-pointer flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-sky-300 border border-white/60"></span>
+              <span>Ocean</span>
+            </button>
+            <button type="button" onclick="setAeroTheme('emerald', 'Emerald Glass')" class="px-2.5 py-2 rounded border border-emerald-700 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold cursor-pointer flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-emerald-300 border border-white/60"></span>
+              <span>Emerald</span>
+            </button>
+            <button type="button" onclick="setAeroTheme('violet', 'Royal Violet')" class="px-2.5 py-2 rounded border border-violet-700 bg-violet-700 hover:bg-violet-600 text-white font-semibold cursor-pointer flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-violet-300 border border-white/60"></span>
+              <span>Violet</span>
+            </button>
+            <button type="button" onclick="setAeroTheme('crimson', 'Crimson Glass')" class="px-2.5 py-2 rounded border border-rose-700 bg-rose-700 hover:bg-rose-600 text-white font-semibold cursor-pointer flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-rose-300 border border-white/60"></span>
+              <span>Crimson</span>
+            </button>
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-700 font-semibold">Aero Glass Transparency</span>
+              <span id="aero-opacity-label" class="font-mono text-[#0066cc] font-bold">90%</span>
+            </div>
+            <input
+              id="aero-opacity-slider"
+              type="range"
+              min="55"
+              max="100"
+              value="90"
+              oninput="setAeroOpacity(this.value)"
+              class="w-full accent-[#0066cc] cursor-pointer"
+            />
+            <label class="flex items-center justify-between pt-1 cursor-pointer">
+              <span class="text-slate-700 font-semibold">Enable Aero Blur Effect</span>
+              <input
+                id="aero-blur-toggle"
+                type="checkbox"
+                checked
+                onchange="toggleAeroBlur(this.checked)"
+                class="w-4 h-4 accent-[#0066cc] cursor-pointer"
+              />
+            </label>
+          </div>
+        </div>
+
+        <div class="rounded border border-[#9db8d9] bg-white p-3.5 space-y-2 shadow-2xs">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm flex items-center gap-2 text-[#003399]">
+              <i class="fa-solid fa-shield-virus text-rose-600"></i>
+              <span>MacroFlash Defender &amp; Smart AI.exe Virus</span>
+            </span>
+            <span id="settings-defender-badge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-semibold">
+              Protected
+            </span>
+          </div>
+          <p class="text-slate-600 leading-relaxed">
+            In Safe Mode, re-activate MacroFlash Defender to scan and remove <strong>Smart AI.exe</strong>.
+          </p>
+          <button
+            id="btn-reactivate-defender"
+            type="button"
+            onclick="reactivateDefenderAndRemoveVirus()"
+            class="mt-1 bg-[#0066cc] hover:bg-[#0052a3] text-white font-bold px-4 py-2 rounded cursor-pointer flex items-center gap-2"
+          >
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Re-Activate MacroFlash Defender &amp; Remove Virus</span>
+          </button>
+        </div>
+
+        <div class="rounded border border-[#9db8d9] bg-white p-3.5 space-y-2 shadow-2xs">
+          <div class="font-bold text-sm flex items-center gap-2 text-[#003399]">
+            <i class="fa-solid fa-power-off text-emerald-700"></i>
+            <span>Return to Normal Windy 7 Mode</span>
+          </div>
+          <p id="normal-restart-hint" class="text-slate-600 leading-relaxed">
+            Available when booted into Safe Mode after removing the Smart AI.exe virus.
+          </p>
+          <button
+            id="btn-normal-restart"
+            type="button"
+            onclick="performNormalRestartFromSafeMode()"
+            class="mt-1 bg-emerald-700 hover:bg-emerald-600 text-white font-bold px-4 py-2 rounded cursor-pointer flex items-center gap-2"
+          >
+            <i class="fa-solid fa-rotate"></i>
+            <span>Normal Restart (Exit Safe Mode)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- WINDOW: WINDY DONATE -->
+    <div
+      id="win-donate"
+      data-app="donate"
+      class="aero-window hidden fixed top-16 left-6 sm:left-32 w-[calc(100vw-2rem)] sm:w-[440px] max-w-[94vw] max-h-[calc(100vh-52px)] rounded-xl flex flex-col overflow-hidden z-40"
+      onmousedown="focusWindow('win-donate')"
+    >
+      <div class="win-drag-handle h-8 px-3 flex items-center justify-between cursor-move select-none shrink-0">
+        <div class="flex items-center gap-2 text-white text-xs font-semibold">
+          <i class="fa-solid fa-hand-holding-heart text-pink-300"></i>
+          <span>Windy Donate — Charity Fund</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" onclick="minimizeApp('donate')" class="w-6 h-5 rounded bg-white/15 hover:bg-white/30 text-white text-xs flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-minus text-[10px]"></i>
+          </button>
+          <button type="button" onclick="closeApp('donate')" class="w-7 h-5 rounded bg-rose-600/80 hover:bg-rose-500 text-white text-xs flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 text-white p-5 space-y-4 text-xs overflow-y-auto">
+        <div class="rounded-xl border border-pink-400/30 bg-slate-800/85 p-4 space-y-2">
+          <div class="text-sm font-bold text-pink-300 flex items-center gap-2">
+            <i class="fa-solid fa-heart"></i>
+            <span>Send a Custom USD Donation</span>
+          </div>
+          <p class="text-slate-300 leading-relaxed">
+            Type any amount of money from your bank balance to donate to Windy Community Relief.
+          </p>
+          <div class="pt-2 flex items-center gap-2">
+            <span class="font-mono text-sm font-bold text-emerald-400">$</span>
+            <input
+              id="donate-amount-input"
+              type="number"
+              min="0.01"
+              step="0.01"
+              placeholder="Enter amount (e.g. 50.00)"
+              class="flex-1 rounded-lg bg-slate-950 border border-white/20 px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-pink-400"
+            />
+            <button
+              type="button"
+              onclick="fillMaxDonationAmount()"
+              class="px-2.5 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 text-[11px] font-semibold cursor-pointer"
+            >
+              All Money
+            </button>
+          </div>
+          <button
+            type="button"
+            onclick="submitDonationAmount()"
+            class="w-full mt-2 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs shadow cursor-pointer flex items-center justify-center gap-2"
+          >
+            <i class="fa-solid fa-circle-dollar-to-slot"></i>
+            <span>Donate Now</span>
+          </button>
+        </div>
+        <p id="donate-feedback" class="text-xs text-pink-200 min-h-[18px] text-center"></p>
+      </div>
+    </div>
+
+    <!-- WINDOW: BOOGLE PHROME -->
+    <div
+      id="win-chrome"
+      data-app="chrome"
+      class="aero-window hidden fixed top-6 left-4 sm:left-16 w-[calc(100vw-2rem)] sm:w-[780px] max-w-[94vw] h-[75vh] sm:h-[520px] max-h-[calc(100vh-52px)] rounded-xl flex flex-col overflow-hidden z-40"
+      onmousedown="focusWindow('win-chrome')"
+    >
+      <div class="win-drag-handle h-8 px-3 flex items-center justify-between cursor-move select-none shrink-0">
+        <div class="flex items-center gap-2 text-white text-xs font-semibold truncate">
+          <i class="fa-solid fa-compass text-amber-300 text-sm"></i>
+          <span id="chrome-title-text">Boogle Phrome — Boogle</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" onclick="minimizeApp('chrome')" class="w-6 h-5 rounded bg-white/15 hover:bg-white/30 text-white text-xs flex items-center justify-center cursor-pointer" title="Minimize">
+            <i class="fa-solid fa-minus text-[10px]"></i>
+          </button>
+          <button type="button" onclick="toggleMaximizeChrome()" class="w-6 h-5 rounded bg-white/15 hover:bg-white/30 text-white text-xs flex items-center justify-center cursor-pointer" title="Maximize">
+            <i class="fa-regular fa-square text-[10px]"></i>
+          </button>
+          <button type="button" onclick="closeApp('chrome')" class="w-7 h-5 rounded bg-rose-600/80 hover:bg-rose-500 text-white text-xs flex items-center justify-center cursor-pointer" title="Close">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-slate-100 border-b border-slate-300 px-2.5 py-1.5 flex items-center gap-2 shrink-0">
+        <button type="button" onclick="chromeGoBack()" class="w-7 h-7 rounded-full hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer" title="Back">
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+        </button>
+        <button type="button" onclick="handleLockedClick(this, 'Forward')" class="w-7 h-7 rounded-full hover:bg-slate-200 text-slate-400 flex items-center justify-center cursor-pointer" title="Forward">
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+        <button type="button" onclick="resetChromeToGoogle()" class="w-7 h-7 rounded-full hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer" title="Home / Reload">
+          <i class="fa-solid fa-rotate-right text-xs"></i>
+        </button>
+        <div id="chrome-address-bar" class="flex-1 bg-white border border-slate-300 rounded-full px-3.5 py-1 text-xs text-slate-700 font-mono truncate shadow-inner">
+          https://www.boogle.com/
+        </div>
+      </div>
+
+      <div id="chrome-body" class="flex-1 bg-white overflow-y-auto custom-scroll relative">
+        <!-- VIEW A: Boogle Search Home -->
+        <div id="chrome-view-google" class="min-h-full flex flex-col justify-between p-4 sm:p-6">
+          <div class="flex items-center justify-between text-[11px] text-slate-600 border-b border-slate-200 pb-2">
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="resetChromeToGoogle()" class="font-semibold text-blue-700 hover:underline cursor-pointer">Web</button>
+              <button type="button" onclick="handleLockedClick(this, 'Images')" class="hover:underline cursor-pointer">Images</button>
+              <button type="button" onclick="handleLockedClick(this, 'Videos')" class="hover:underline cursor-pointer">Videos</button>
+              <button type="button" onclick="handleLockedClick(this, 'More')" class="hover:underline cursor-pointer">More ▾</button>
+            </div>
+            <button type="button" onclick="handleLockedClick(this, 'Sign in')" class="bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded text-slate-700 font-medium cursor-pointer">
+              Sign in
+            </button>
+          </div>
+
+          <div class="my-auto py-6 flex flex-col items-center max-w-xl w-full mx-auto">
+            <div class="text-4xl sm:text-5xl font-bold tracking-tight mb-5 select-none">
+              <span class="text-blue-600">B</span><span class="text-red-500">o</span><span class="text-amber-400">o</span><span class="text-blue-600">g</span><span class="text-emerald-600">l</span><span class="text-red-500">e</span>
+            </div>
+
+            <form id="google-search-form" class="w-full flex flex-col items-center gap-4">
+              <input
+                id="google-search-input"
+                type="text"
+                autocomplete="off"
+                placeholder="Click here and type any letter to search..."
+                class="w-full border border-slate-300 hover:border-slate-400 focus:border-blue-500 focus:outline-none px-3.5 py-2 text-sm text-slate-900 shadow-sm rounded"
+              />
+              <div class="flex flex-wrap items-center justify-center gap-2.5">
+                <button type="submit" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-semibold px-4 py-1.5 rounded cursor-pointer">
+                  Boogle Search
+                </button>
+                <button type="button" onclick="handleLockedClick(this, 'I\'m Feeling Lucky')" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-semibold px-4 py-1.5 rounded cursor-pointer">
+                  I'm Feeling Lucky
+                </button>
+              </div>
+            </form>
+
+            <p id="google-hint-text" class="text-[11px] text-slate-400 mt-3 text-center">
+              Tip: First letter <strong>F</strong> searches AI software • First letter <strong>A</strong> searches Antivirus • In Safe Mode, <strong>P</strong> = PayDollar Support, <strong>B</strong> (or <strong>G</strong>) = Bmail.
+            </p>
+          </div>
+
+          <div class="text-[11px] text-slate-500 flex items-center justify-between border-t border-slate-200 pt-2">
+            <span>Advertising Programs • Business Solutions • About Boogle</span>
+            <span>© 2011 Boogle</span>
+          </div>
+        </div>
+
+        <!-- VIEW B: Search Results (Smart AI Trap) -->
+        <div id="chrome-view-results-ai" class="hidden p-5 space-y-4">
+          <div class="flex items-center gap-2 pb-3 border-b border-slate-200">
+            <button type="button" onclick="resetChromeToGoogle()" class="text-2xl font-bold tracking-tight cursor-pointer mr-2">
+              <span class="text-blue-600">B</span><span class="text-red-500">o</span><span class="text-amber-400">o</span><span class="text-blue-600">g</span><span class="text-emerald-600">l</span><span class="text-red-500">e</span>
+            </button>
+            <input type="text" readonly value="Free Smart AI software donwnload" class="flex-1 border border-slate-300 px-3 py-1.5 text-xs text-slate-800 bg-slate-50 rounded" />
+            <button type="button" onclick="resetChromeToGoogle()" class="bg-blue-600 text-white text-xs font-semibold px-3 py-1.5 rounded cursor-pointer">
+              New Search
+            </button>
+          </div>
+          <div class="text-[11px] text-slate-500">About 1 result (0.14 seconds)</div>
+
+          <div class="p-4 rounded-lg border border-blue-200 bg-blue-50/40 hover:bg-blue-50 transition">
+            <button
+              type="button"
+              onclick="openSmartAIDownloadPortal()"
+              class="text-left text-lg font-medium text-blue-700 hover:underline cursor-pointer"
+            >
+              Free Smart AI download, Completely Safe and Free
+            </button>
+            <div class="text-xs text-emerald-700 mt-0.5">http://www.smart-ai-official-installer.example.com/free-download</div>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+              Download Smart AI v4.2 right now! Instant desktop assistant, voice tools, and neural automation. Completely Safe and Free for Windy 7.
+            </p>
+          </div>
+        </div>
+
+        <!-- VIEW C: 10-Button Download Portal -->
+        <div id="chrome-view-portal" class="hidden p-4 sm:p-5 space-y-4 bg-[#eef2f6] text-slate-900 min-h-full">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 text-white px-4 py-3 rounded-xl shadow">
+            <div>
+              <div class="text-sm sm:text-base font-bold flex items-center gap-2">
+                <i class="fa-solid fa-robot text-cyan-400"></i>
+                <span>Smart AI v4.2 — Official Download Mirror</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-0.5">
+                Only <strong>1</strong> of the 10 download buttons below is the real Smart AI installer. The other 9 are fake bank-permission traps!
+              </p>
+            </div>
+            <button type="button" onclick="resetChromeToGoogle()" class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg cursor-pointer">
+              Back to Boogle
+            </button>
+          </div>
+
+          <!-- Realistic Ad Banner -->
+          <div id="portal-top-ad-banner" class="rounded-lg border border-amber-300 bg-gradient-to-r from-amber-100 via-yellow-50 to-amber-100 px-3.5 py-2 flex items-center justify-between gap-2 text-[11px] shadow-2xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-bold text-[10px] shrink-0">AD</span>
+              <span id="portal-ad-headline" class="font-semibold text-slate-800 truncate">Win a Free Cloud Credit Pack — Click Sponsor Banner!</span>
+            </div>
+            <button type="button" onclick="handleLockedClick(this, 'Sponsor Ad')" class="text-blue-700 font-bold hover:underline shrink-0 cursor-pointer">
+              Learn More ▸
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <div id="download-buttons-grid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+            <!-- Realistic Right Ad Sidebar -->
+            <aside class="lg:col-span-4 space-y-3">
+              <div id="portal-sidebar-ad-1" class="rounded-xl border border-slate-300 bg-white p-3 shadow-2xs space-y-1.5">
+                <div class="flex items-center justify-between text-[10px] text-slate-400 font-mono">
+                  <span>SPONSORED</span>
+                  <span>1 / 2</span>
+                </div>
+                <div id="portal-side-title-1" class="text-xs font-bold text-slate-900">Boost Windy 7 Memory Fast</div>
+                <p id="portal-side-body-1" class="text-[11px] text-slate-600 leading-snug">Free system scan &amp; startup cleaner tool for desktop PCs.</p>
+                <button type="button" onclick="handleLockedClick(this, 'Sponsored Offer')" class="w-full py-1.5 rounded bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[11px] font-semibold text-slate-800 cursor-pointer">
+                  Sponsored Link
+                </button>
+              </div>
+
+              <div id="portal-sidebar-ad-2" class="rounded-xl border border-slate-300 bg-white p-3 shadow-2xs space-y-1.5">
+                <div class="flex items-center justify-between text-[10px] text-slate-400 font-mono">
+                  <span>ADVERTISEMENT</span>
+                  <span>2 / 2</span>
+                </div>
+                <div id="portal-side-title-2" class="text-xs font-bold text-slate-900">HD Desktop Packs 2026</div>
+                <p id="portal-side-body-2" class="text-[11px] text-slate-600 leading-snug">Browse 500+ wallpapers and icon packs for Windy 7.</p>
+                <button type="button" onclick="handleLockedClick(this, 'Wallpaper Ad')" class="w-full py-1.5 rounded bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[11px] font-semibold text-slate-800 cursor-pointer">
+                  View Gallery
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- VIEW D: 20-Second Smart AI Download with Glitches -->
+        <div id="chrome-view-downloading" class="hidden p-6 flex flex-col items-center justify-center min-h-full text-center space-y-4 bg-slate-950 text-white">
+          <div class="w-14 h-14 rounded-2xl bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center text-cyan-300 text-2xl">
+            <i class="fa-solid fa-download animate-bounce"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold">Downloading Smart AI.exe...</h3>
+            <p id="ai-download-status" class="text-xs text-slate-300 mt-1">Connecting to mirror server... (0s / 20s)</p>
+          </div>
+          <div class="w-full max-w-md bg-slate-800 rounded-full h-3.5 overflow-hidden border border-white/15">
+            <div id="ai-download-bar" class="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 w-0 transition-all duration-300"></div>
+          </div>
+          <div id="ai-download-percent" class="text-xs font-mono text-cyan-300">0%</div>
+        </div>
+
+        <!-- VIEW E: Search Results for Antivirus -->
+        <div id="chrome-view-results-av" class="hidden p-5 space-y-4">
+          <div class="flex items-center gap-2 pb-3 border-b border-slate-200">
+            <button type="button" onclick="resetChromeToGoogle()" class="text-2xl font-bold tracking-tight cursor-pointer mr-2">
+              <span class="text-blue-600">B</span><span class="text-red-500">o</span><span class="text-amber-400">o</span><span class="text-blue-600">g</span><span class="text-emerald-600">l</span><span class="text-red-500">e</span>
+            </button>
+            <input type="text" readonly value="Antivirus free download" class="flex-1 border border-slate-300 px-3 py-1.5 text-xs text-slate-800 bg-slate-50 rounded" />
+            <button type="button" onclick="resetChromeToGoogle()" class="bg-blue-600 text-white text-xs font-semibold px-3 py-1.5 rounded cursor-pointer">
+              New Search
+            </button>
+          </div>
+          <div class="p-4 rounded-xl border border-emerald-300 bg-emerald-50/70">
+            <div class="flex items-center gap-2 text-xs font-semibold text-emerald-800 mb-1">
+              <i class="fa-solid fa-shield-check text-emerald-600"></i>
+              <span>Verified Trusted Security Publisher</span>
+            </div>
+            <button
+              type="button"
+              onclick="openMcCoffeeSite()"
+              class="text-left text-lg font-semibold text-blue-700 hover:underline cursor-pointer"
+            >
+              McCoffee Antivirus Software Download Free Version
+            </button>
+            <div class="text-xs text-emerald-700 mt-0.5">https://secure.mccoffee-antivirus.example.com/free-edition</div>
+            <p class="text-xs text-slate-700 mt-1.5 leading-relaxed">
+              Official McCoffee Antivirus Free Version. Real-time threat shield, automatic quarantine, and instant malware removal for Windy 7.
+            </p>
+          </div>
+        </div>
+
+        <!-- VIEW F: Trusted McCoffee Antivirus -->
+        <div id="chrome-view-mccoffee" class="hidden p-5 sm:p-6 space-y-5">
+          <div class="rounded-xl bg-gradient-to-r from-red-700 via-red-600 to-rose-700 text-white p-5 shadow-md">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center text-2xl">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold">McCoffee Antivirus Software Download Free Version</h3>
+                  <p class="text-xs text-red-100">Real-Time Shield • Auto-Quarantine • Safe &amp; Trusted</p>
+                </div>
+              </div>
+              <span id="mccoffee-status-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/20">
+                Not Installed
+              </span>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <button
+                id="btn-download-mccoffee"
+                type="button"
+                onclick="startMcCoffeeDownload()"
+                class="bg-white text-red-700 hover:bg-red-50 font-bold text-xs sm:text-sm px-4 py-2 rounded-lg shadow cursor-pointer flex items-center gap-2"
+              >
+                <i class="fa-solid fa-download"></i>
+                <span>Download Free Version (10s)</span>
+              </button>
+              <button
+                type="button"
+                onclick="resetChromeToGoogle()"
+                class="bg-black/25 hover:bg-black/35 text-white text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer"
+              >
+                Back to Boogle
+              </button>
+            </div>
+          </div>
+
+          <div id="mccoffee-progress-box" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2">
+            <div class="flex justify-between text-xs font-semibold text-slate-700">
+              <span id="mccoffee-progress-label">Downloading McCoffeeSetup.exe...</span>
+              <span id="mccoffee-progress-pct">0%</span>
+            </div>
+            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+              <div id="mccoffee-progress-bar" class="h-full bg-red-600 w-0 transition-all duration-300"></div>
+            </div>
+          </div>
+
+          <div id="mccoffee-install-box" class="hidden rounded-xl border-2 border-red-300 bg-red-50/60 p-4 space-y-3">
+            <div class="flex items-start gap-3">
+              <i class="fa-solid fa-circle-info text-red-600 text-lg mt-0.5"></i>
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">McCoffee Antivirus Installation Prompt</h4>
+                <p class="text-xs text-slate-700 mt-1">
+                  McCoffeeSetup.exe is ready to install. Installing enables real-time protection so if <strong>Smart AI.exe</strong> comes in, McCoffee automatically quarantines it and asks if you want to delete it.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="installMcCoffeeAntivirus()"
+              class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2 rounded-lg shadow cursor-pointer"
+            >
+              Install McCoffee Antivirus Now
+            </button>
+          </div>
+        </div>
+
+        <!-- VIEW G1: Search Results PayDollar -->
+        <div id="chrome-view-results-paydollar" class="hidden p-5 space-y-4">
+          <div class="flex items-center gap-2 pb-3 border-b border-slate-200">
+            <button type="button" onclick="resetChromeToGoogle()" class="text-2xl font-bold tracking-tight cursor-pointer mr-2">
+              <span class="text-blue-600">B</span><span class="text-red-500">o</span><span class="text-amber-400">o</span><span class="text-blue-600">g</span><span class="text-emerald-600">l</span><span class="text-red-500">e</span>
+            </button>
+            <input type="text" readonly value="PayDollar Costumer Service" class="flex-1 border border-slate-300 px-3 py-1.5 text-xs text-slate-800 bg-slate-50 rounded" />
+            <button type="button" onclick="resetChromeToGoogle()" class="bg-blue-600 text-white text-xs font-semibold px-3 py-1.5 rounded cursor-pointer">
+              New Search
+            </button>
+          </div>
+          <div class="text-[11px] text-slate-500">About 2 results (0.11 seconds)</div>
+
+          <div class="p-4 rounded-xl border border-blue-200 bg-blue-50/40 hover:bg-blue-50 transition">
+            <div class="text-xs text-emerald-700 font-medium">https://www.paydollar.com › help › costumer-service</div>
+            <button
+              type="button"
+              onclick="openPayDollarSite()"
+              class="text-left text-lg font-semibold text-blue-700 hover:underline cursor-pointer mt-0.5"
+            >
+              PayDollar Costumer Service Help — Official Account &amp; Fraud Recovery
+            </button>
+            <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+              Get immediate help with unauthorized transfers, hacked PayDollar accounts, and 2FA balance restoration. Contact our official Bmail support desk.
+            </p>
+          </div>
+        </div>
+
+        <!-- VIEW G2: PayDollar Help -->
+        <div id="chrome-view-paydollar" class="hidden min-h-full bg-[#f5f7fa] text-slate-900">
+          <div class="bg-[#003087] text-white px-5 py-3 flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-1.5 font-extrabold text-lg tracking-tight italic">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-white text-[#003087] not-italic font-black text-sm">P</span>
+                <span>PayDollar</span>
+                <span class="not-italic font-semibold text-xs bg-[#0079c1] px-2.5 py-0.5 rounded-full ml-1">Help Center</span>
+              </div>
+            </div>
+            <button type="button" onclick="resetChromeToGoogle()" class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1 rounded-full font-medium cursor-pointer">
+              Back to Boogle
+            </button>
+          </div>
+
+          <div class="p-5 space-y-4 max-w-2xl">
+            <div class="rounded-xl border border-blue-200 bg-white p-4 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-[#003087] uppercase tracking-wide">Official Costumer Service Bmail Address</span>
+                <span class="text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">Rotates every restart</span>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-[#f5f7fa] border border-slate-300 rounded-lg px-3.5 py-2.5">
+                <span id="paydollar-support-email" class="font-mono text-sm font-bold text-[#005ea6] select-text">
+                  paydollar.help0000@bmail.com
+                </span>
+                <button
+                  type="button"
+                  onclick="copyPayDollarEmail()"
+                  class="bg-[#0070ba] hover:bg-[#005ea6] text-white text-xs font-semibold px-3.5 py-1.5 rounded-full cursor-pointer flex items-center gap-1.5 shadow-sm"
+                >
+                  <i class="fa-regular fa-copy"></i>
+                  <span id="paydollar-copy-label">Copy Address</span>
+                </button>
+              </div>
+              <p class="text-xs text-slate-600">
+                Next step: Return to Boogle, type <strong>B</strong> (or <strong>G</strong>) first to search for <strong>Bmail</strong>, open Bmail from the results, and send a message with Subject <strong>Got Hacked</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW H1: Search Results Bmail -->
+        <div id="chrome-view-results-bmail" class="hidden p-5 space-y-4">
+          <div class="flex items-center gap-2 pb-3 border-b border-slate-200">
+            <button type="button" onclick="resetChromeToGoogle()" class="text-2xl font-bold tracking-tight cursor-pointer mr-2">
+              <span class="text-blue-600">B</span><span class="text-red-500">o</span><span class="text-amber-400">o</span><span class="text-blue-600">g</span><span class="text-emerald-600">l</span><span class="text-red-500">e</span>
+            </button>
+            <input type="text" readonly value="Bmail" class="flex-1 border border-slate-300 px-3 py-1.5 text-xs text-slate-800 bg-slate-50 rounded" />
+            <button type="button" onclick="resetChromeToGoogle()" class="bg-blue-600 text-white text-xs font-semibold px-3 py-1.5 rounded cursor-pointer">
+              New Search
+            </button>
+          </div>
+          <div class="text-[11px] text-slate-500">About 2 results (0.09 seconds)</div>
+
+          <div class="p-4 rounded-xl border border-rose-200 bg-rose-50/40 hover:bg-rose-50/70 transition">
+            <div class="text-xs text-emerald-700 font-medium">https://mail.boogle.com › bmail › inbox</div>
+            <button
+              type="button"
+              onclick="openBmailApp()"
+              class="text-left text-lg font-semibold text-blue-700 hover:underline cursor-pointer mt-0.5"
+            >
+              Bmail — Secure Webmail by Boogle (Username@bmail.com)
+            </button>
+            <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+              Access your Bmail inbox, compose messages to PayDollar Costumer Service, and view sent recovery tickets.
+            </p>
+          </div>
+        </div>
+
+        <!-- VIEW H2: Bmail App -->
+        <div id="chrome-view-gmail" class="hidden min-h-full bg-[#f6f8fc] text-slate-900 flex flex-col">
+          <div class="bg-white border-b border-slate-200 px-4 py-2 flex items-center justify-between gap-2 shadow-2xs">
+            <div class="flex items-center gap-2.5">
+              <div class="w-7 h-7 rounded-md bg-gradient-to-b from-rose-500 to-red-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <span class="font-bold text-base text-[#202124] tracking-tight">Bmail</span>
+              <span class="hidden sm:inline-block bg-[#f1f3f4] border border-[#dadce0] rounded-full px-3 py-1 text-[11px] text-[#5f6368] font-mono">
+                Username@bmail.com
+              </span>
+            </div>
+            <button type="button" onclick="resetChromeToGoogle()" class="text-xs text-[#1a73e8] hover:underline font-medium cursor-pointer">
+              Back to Boogle
+            </button>
+          </div>
+
+          <div class="flex-1 grid grid-cols-12 min-h-0">
+            <div class="col-span-4 sm:col-span-3 bg-white border-r border-slate-200 p-2.5 space-y-1.5">
+              <button
+                type="button"
+                onclick="switchGmailTab('compose')"
+                class="w-full py-2 px-3 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-950 font-bold text-xs shadow-sm flex items-center justify-center sm:justify-start gap-2 cursor-pointer transition"
+              >
+                <i class="fa-solid fa-pen text-sky-700"></i>
+                <span>Compose</span>
+              </button>
+              <button
+                type="button"
+                onclick="switchGmailTab('sent')"
+                class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-slate-800 font-semibold hover:bg-slate-100 text-xs cursor-pointer"
+              >
+                <span class="flex items-center gap-2"><i class="fa-solid fa-paper-plane text-blue-600"></i> Sent</span>
+                <span id="gmail-sent-badge" class="text-[10px] bg-blue-100 text-blue-700 px-1.5 rounded-full">0</span>
+              </button>
+            </div>
+
+            <div class="col-span-8 sm:col-span-9 p-3 sm:p-4 space-y-3 overflow-y-auto">
+              <div
+                id="gmail-sent-cs-row"
+                onclick="openSentCostumerServiceThread()"
+                class="hidden px-3 py-2.5 bg-blue-50/70 hover:bg-blue-100/80 border border-blue-200 rounded-xl flex items-center justify-between gap-2 text-xs cursor-pointer transition"
+              >
+                <span class="font-bold text-blue-900 shrink-0">To: PayDollar Costumer Service</span>
+                <span id="gmail-sent-row-preview" class="truncate flex-1 text-slate-700 font-medium">Got Hacked — Recovery Request</span>
+                <span class="text-[10px] font-bold text-blue-700 bg-blue-200/70 px-2 py-0.5 rounded shrink-0">Open</span>
+              </div>
+
+              <div id="gmail-compose-panel" class="rounded-xl border border-slate-300 bg-white shadow-sm overflow-hidden text-xs">
+                <div class="bg-[#404040] text-white px-3.5 py-2 font-semibold flex items-center justify-between">
+                  <span>New Message</span>
+                  <span class="text-[10px] text-slate-300">From: Username@bmail.com</span>
+                </div>
+                <div class="p-3.5 space-y-2.5">
+                  <div class="flex items-center gap-2 border-b border-slate-200 pb-1.5">
+                    <span class="text-slate-500 font-semibold w-14">To</span>
+                    <input id="gmail-to-input" type="text" placeholder="Paste PayDollar Costumer Support Bmail address..." class="flex-1 focus:outline-none font-mono text-slate-900" />
+                  </div>
+                  <div class="flex items-center gap-2 border-b border-slate-200 pb-1.5">
+                    <span class="text-slate-500 font-semibold w-14">Subject</span>
+                    <input id="gmail-subject-input" type="text" placeholder="Got Hacked" class="flex-1 focus:outline-none text-slate-900" />
+                  </div>
+                  <div>
+                    <textarea id="gmail-body-input" rows="3" placeholder="Click here and press any keys to auto-type your recovery report..." class="w-full focus:outline-none text-slate-900 resize-none"></textarea>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                    <span id="gmail-status-note" class="text-[11px] text-slate-500">Enter To, Subject ("Got Hacked"), and Message, then click Send.</span>
+                    <button type="button" onclick="sendRecoveryGmail()" class="bg-[#1a73e8] hover:bg-[#1557b0] text-white font-bold px-4 py-1.5 rounded-full cursor-pointer flex items-center gap-1.5 shadow-xs">
+                      <span>Send</span>
+                      <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="gmail-2fa-box" class="hidden rounded-xl border border-blue-200 bg-white p-4 shadow-sm space-y-3">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                  <div>
+                    <div class="text-xs font-bold text-slate-900">Subject: Got Hacked</div>
+                    <div id="gmail-thread-meta" class="text-[11px] text-slate-500">From: Username@bmail.com • To: PayDollar Costumer Service</div>
+                  </div>
+                  <span class="text-[10px] font-semibold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Sent</span>
+                </div>
+
+                <div id="gmail-waiting-banner" class="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2.5 flex items-center gap-2">
+                  <i class="fa-solid fa-clock fa-spin text-amber-600"></i>
+                  <span id="gmail-countdown-text">Waiting 10 seconds for PayDollar Costumer Service reply... (10s)</span>
+                </div>
+
+                <div id="gmail-2fa-challenge" class="hidden space-y-2.5 bg-slate-50 border border-slate-200 rounded-lg p-3">
+                  <div class="text-xs font-bold text-[#003087]">PayDollar Costumer Service Reply — Complete 2FA Verification:</div>
+                  <div class="text-xs text-slate-700">
+                    Enter this 6-digit 2FA security code to restore your bank balance: <strong id="expected-2fa-code" class="font-mono text-blue-700">482910</strong>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <input id="user-2fa-input" type="text" maxlength="6" placeholder="Enter 6-digit 2FA code" class="border border-slate-300 rounded px-3 py-1.5 text-xs font-mono bg-white" />
+                    <button type="button" onclick="verify2FARestoreBank()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-1.5 rounded-lg cursor-pointer">
+                      Verify 2FA &amp; Restore Bank
+                    </button>
+                  </div>
+                  <p id="twofa-feedback" class="text-xs font-semibold text-rose-600"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WINDOW: MINECOINS MINER -->
+    <div
+      id="win-minecoins"
+      data-app="minecoins"
+      class="aero-window hidden fixed top-16 right-4 sm:right-14 w-[calc(100vw-2rem)] sm:w-[440px] max-w-[94vw] max-h-[calc(100vh-52px)] rounded-xl flex flex-col overflow-hidden z-40"
+      onmousedown="focusWindow('win-minecoins')"
+    >
+      <div class="win-drag-handle h-8 px-3 flex items-center justify-between cursor-move select-none shrink-0">
+        <div class="flex items-center gap-2 text-white text-xs font-semibold">
+          <i class="fa-solid fa-coins text-amber-300"></i>
+          <span>Minecoins / Bitcoin Miner Pro v1.7</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" onclick="minimizeApp('minecoins')" class="w-6 h-5 rounded bg-white/15 hover:bg-white/30 text-white text-xs flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-minus text-[10px]"></i>
+          </button>
+          <button type="button" onclick="closeApp('minecoins')" class="w-7 h-5 rounded bg-rose-600/80 hover:bg-rose-500 text-white text-xs flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 text-white p-5 space-y-4 overflow-y-auto">
+        <div class="flex items-center justify-between bg-slate-800/90 border border-white/10 rounded-xl p-3.5">
+          <div>
+            <div class="text-[11px] text-slate-400">Mined Balance</div>
+            <div id="miner-mc-balance" class="text-xl font-mono font-bold text-amber-300">0.0000 MC</div>
+            <div id="miner-mc-value" class="text-xs text-emerald-400 font-mono">≈ $0.00 USD (Live Rate: $1.00 / MC)</div>
+          </div>
+          <button
+            id="btn-toggle-mining"
+            type="button"
+            onclick="toggleMining()"
+            class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow cursor-pointer flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-pickaxe"></i>
+            <span id="miner-btn-label">Start Mining</span>
+          </button>
+        </div>
+
+        <div class="bg-slate-800/80 border border-white/10 rounded-xl p-3.5 space-y-1.5 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400">Live Bitcoin / MC Market Price:</span>
+            <span id="live-btc-rate-pill" class="font-mono font-bold text-emerald-400">$1.0000 USD (+0.00%)</span>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>Real-Time Volatility:</span>
+            <span id="live-btc-trend">Market Fluctuating Live</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="cashOutMinecoins()"
+          class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow cursor-pointer flex items-center justify-center gap-2"
+        >
+          <i class="fa-solid fa-money-bill-transfer"></i>
+          <span>Cash Out Minecoins at Live USD Rate</span>
+        </button>
+
+        <p id="miner-feedback" class="text-xs text-amber-200 min-h-[16px] text-center"></p>
+      </div>
+    </div>
+
+    <!-- WINDOW: COMPUTER FILES -->
+    <div
+      id="win-explorer"
+      data-app="explorer"
+      class="aero-window hidden fixed top-12 left-6 sm:left-24 w-[calc(100vw-2rem)] sm:w-[660px] max-w-[94vw] h-[68vh] sm:h-[440px] max-h-[calc(100vh-52px)] rounded-xl flex flex-col overflow-hidden z-40"
+      onmousedown="focusWindow('win-explorer')"
+    >
+      <div class="win-drag-handle h-8 px-3 flex items-center justify-between cursor-move select-none shrink-0">
+        <div class="flex items-center gap-2 text-white text-xs font-semibold">
+          <i class="fa-solid fa-folder-open text-amber-300"></i>
+          <span>Computer Files</span>
+        </div>
+        <div class="flex items-center gap-1">
+          <button type="button" onclick="minimizeApp('explorer')" class="w-6 h-5 rounded bg-white/15 hover:bg-white/30 text-white text-xs flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-minus text-[10px]"></i>
+          </button>
+          <button type="button" onclick="closeApp('explorer')" class="w-7 h-5 rounded bg-rose-600/80 hover:bg-rose-500 text-white text-xs flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-[#f1f5fb] border-b border-slate-300 px-3 py-1.5 flex items-center gap-2 shrink-0 text-xs">
+        <button type="button" onclick="selectExplorerFolder('Desktop')" class="w-6 h-6 rounded hover:bg-slate-200 flex items-center justify-center cursor-pointer" title="Back to Desktop">
+          <i class="fa-solid fa-arrow-left text-[11px]"></i>
+        </button>
+        <div class="flex-1 bg-white border border-slate-300 rounded px-2.5 py-1 flex items-center gap-1.5 text-slate-700 font-medium truncate">
+          <i class="fa-solid fa-folder text-amber-500 text-xs"></i>
+          <span id="explorer-breadcrumb">Libraries ▸ Desktop</span>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-b from-white to-slate-100 border-b border-slate-300 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 shrink-0 text-xs">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="createNewExplorerFile()" class="px-2.5 py-1 rounded bg-white hover:bg-sky-50 border border-slate-300 text-slate-800 font-semibold cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-file-circle-plus text-sky-600"></i>
+            <span>New File</span>
+          </button>
+          <button id="btn-delete-selected-file" type="button" onclick="deleteSelectedExplorerFile()" class="px-2.5 py-1 rounded bg-rose-600 hover:bg-rose-700 text-white font-semibold cursor-pointer flex items-center gap-1.5">
+            <i class="fa-solid fa-trash-can"></i>
+            <span>Delete Selected</span>
+          </button>
+        </div>
+        <span class="text-[11px] text-slate-500">Click any file to select, or click Delete</span>
+      </div>
+
+      <div class="flex-1 bg-white grid grid-cols-12 min-h-0 text-xs">
+        <div class="col-span-4 sm:col-span-3 bg-[#f7f9fc] border-r border-slate-200 p-2 space-y-3 overflow-y-auto">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-1">Favorites</div>
+            <button type="button" onclick="selectExplorerFolder('Desktop')" data-exp-nav="Desktop" class="exp-nav-btn w-full flex items-center gap-2 px-2 py-1.5 rounded bg-sky-100 text-sky-900 font-semibold text-left cursor-pointer">
+              <i class="fa-solid fa-desktop text-sky-600"></i>
+              <span>Desktop</span>
+            </button>
+            <button type="button" onclick="selectExplorerFolder('Downloads')" data-exp-nav="Downloads" class="exp-nav-btn w-full flex items-center gap-2 px-2 py-1.5 rounded hover:bg-slate-200/70 text-slate-700 text-left cursor-pointer">
+              <i class="fa-solid fa-download text-blue-600"></i>
+              <span>Downloads</span>
+            </button>
+            <button type="button" onclick="selectExplorerFolder('Documents')" data-exp-nav="Documents" class="exp-nav-btn w-full flex items-center gap-2 px-2 py-1.5 rounded hover:bg-slate-200/70 text-slate-700 text-left cursor-pointer">
+              <i class="fa-solid fa-file-lines text-amber-500"></i>
+              <span>Documents</span>
+            </button>
+            <button type="button" onclick="selectExplorerFolder('Pictures')" data-exp-nav="Pictures" class="exp-nav-btn w-full flex items-center gap-2 px-2 py-1.5 rounded hover:bg-slate-200/70 text-slate-700 text-left cursor-pointer">
+              <i class="fa-solid fa-image text-emerald-600"></i>
+              <span>Pictures</span>
+            </button>
+            <button type="button" onclick="openAchievementsFile()" class="w-full flex items-center gap-2 px-2 py-1.5 rounded hover:bg-amber-100/80 text-amber-900 font-semibold text-left cursor-pointer">
+              <i class="fa-solid fa-trophy text-amber-500"></i>
+              <span>Achievements</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="col-span-8 sm:col-span-9 flex flex-col min-h-0">
+          <div id="explorer-file-list" class="flex-1 p-3 overflow-y-auto custom-scroll divide-y divide-slate-100"></div>
+          <div class="bg-[#f1f5fb] border-t border-slate-200 px-3 py-1 text-[11px] text-slate-600 flex items-center justify-between shrink-0">
+            <span id="explorer-status-count">0 items</span>
+            <span id="explorer-selected-label" class="text-slate-500">No item selected</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- START MENU -->
+    <div id="start-menu" class="aero-startmenu hidden fixed bottom-11 left-1.5 w-[350px] max-w-[95vw] rounded-t-xl rounded-br-xl p-2 z-[125] text-white">
+      <div class="grid grid-cols-12 gap-2">
+        <div class="col-span-7 bg-white rounded-lg p-2 text-slate-900 space-y-1 shadow-inner">
+          <button type="button" onclick="openApp('chrome'); closeStartMenu();" class="w-full flex items-center gap-2.5 p-2 rounded hover:bg-sky-100 text-left cursor-pointer">
+            <i class="fa-solid fa-compass text-lg text-blue-600"></i>
+            <div>
+              <div class="text-xs font-bold">Boogle Phrome</div>
+              <div class="text-[10px] text-slate-500">Internet Browser</div>
+            </div>
+          </button>
+          <button type="button" onclick="openApp('minecoins'); closeStartMenu();" class="w-full flex items-center gap-2.5 p-2 rounded hover:bg-amber-100 text-left cursor-pointer">
+            <i class="fa-solid fa-coins text-lg text-amber-500"></i>
+            <div>
+              <div class="text-xs font-bold">Minecoins Miner</div>
+              <div class="text-[10px] text-slate-500">Live BTC/USD Miner</div>
+            </div>
+          </button>
+          <button type="button" onclick="openExplorerTo('files'); closeStartMenu();" class="w-full flex items-center gap-2.5 p-2 rounded hover:bg-amber-100 text-left cursor-pointer">
+            <i class="fa-solid fa-folder-open text-lg text-amber-600"></i>
+            <div>
+              <div class="text-xs font-bold">Computer Files</div>
+              <div class="text-[10px] text-slate-500">Manage &amp; Delete Files</div>
+            </div>
+          </button>
+          <button type="button" onclick="openApp('settings'); closeStartMenu();" class="w-full flex items-center gap-2.5 p-2 rounded hover:bg-cyan-100 text-left cursor-pointer">
+            <i class="fa-solid fa-gear text-lg text-blue-700"></i>
+            <div>
+              <div class="text-xs font-bold">Settings</div>
+              <div class="text-[10px] text-slate-500">Aero, Defender &amp; Restart</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="col-span-5 flex flex-col justify-between py-1 pr-1 text-xs">
+          <div class="space-y-1">
+            <button type="button" onclick="openExplorerTo('files'); closeStartMenu();" class="w-full text-left px-2 py-1.5 rounded hover:bg-white/15 font-medium cursor-pointer">
+              Documents
+            </button>
+            <button type="button" onclick="openExplorerTo('my-pc'); closeStartMenu();" class="w-full text-left px-2 py-1.5 rounded hover:bg-white/15 font-medium cursor-pointer">
+              My PC
+            </button>
+          </div>
+
+          <div class="relative pt-3 border-t border-white/20">
+            <button type="button" onclick="fullFreshRestart()" class="w-full bg-amber-600/90 hover:bg-amber-500 text-white text-xs font-semibold px-3 py-1.5 rounded shadow cursor-pointer">
+              Fresh Restart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASKBAR -->
+    <div id="win7-taskbar" class="aero-taskbar pl-1 pr-0">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <button id="btn-start-orb" type="button" onclick="toggleStartMenu(event)" class="start-orb shrink-0" aria-label="Start Menu" title="Start">
+          <div class="win7-flag-grid" aria-hidden="true">
+            <span class="rounded-[1.5px] bg-gradient-to-br from-rose-300 via-red-500 to-red-700"></span>
+            <span class="rounded-[1.5px] bg-gradient-to-br from-lime-300 via-emerald-500 to-green-700"></span>
+            <span class="rounded-[1.5px] bg-gradient-to-br from-sky-200 via-blue-500 to-blue-700"></span>
+            <span class="rounded-[1.5px] bg-gradient-to-br from-amber-200 via-yellow-400 to-amber-600"></span>
+          </div>
+        </button>
+
+        <button id="tb-chrome" type="button" onclick="toggleAppFromTaskbar('chrome')" class="taskbar-btn px-3 flex items-center gap-1.5 text-white text-xs font-medium shrink-0" title="Boogle Phrome">
+          <i class="fa-solid fa-compass text-amber-300 text-sm drop-shadow"></i>
+          <span class="hidden sm:inline">Boogle Phrome</span>
+        </button>
+
+        <button id="tb-explorer" type="button" onclick="toggleAppFromTaskbar('explorer')" class="taskbar-btn px-3 flex items-center gap-1.5 text-white text-xs font-medium shrink-0" title="Computer Files">
+          <i class="fa-solid fa-folder-open text-amber-300 text-sm drop-shadow"></i>
+          <span class="hidden sm:inline">Computer Files</span>
+        </button>
+
+        <button id="tb-minecoins" type="button" onclick="toggleAppFromTaskbar('minecoins')" class="taskbar-btn px-3 flex items-center gap-1.5 text-white text-xs font-medium shrink-0" title="Minecoins Miner">
+          <i class="fa-solid fa-coins text-amber-300 text-sm drop-shadow"></i>
+          <span class="hidden sm:inline">Minecoins</span>
+        </button>
+
+        <button id="tb-settings" type="button" onclick="toggleAppFromTaskbar('settings')" class="taskbar-btn px-3 flex items-center gap-1.5 text-white text-xs font-medium shrink-0" title="Settings">
+          <i class="fa-solid fa-gear text-cyan-300 text-sm drop-shadow"></i>
+          <span class="hidden sm:inline">Settings</span>
+        </button>
+
+        <button id="tb-donate" type="button" onclick="toggleAppFromTaskbar('donate')" class="taskbar-btn px-3 flex items-center gap-1.5 text-white text-xs font-medium shrink-0" title="Windy Donate">
+          <i class="fa-solid fa-hand-holding-heart text-pink-300 text-sm drop-shadow"></i>
+          <span class="hidden sm:inline">Donate</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bank Permission Trap Modal -->
+    <div id="bank-trap-modal" class="hidden fixed inset-0 z-[260] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+      <div id="bank-trap-card" class="w-full max-w-md rounded-2xl bg-white text-slate-900 shadow-2xl overflow-hidden border border-slate-200"></div>
+    </div>
+
+    <!-- User Account Control Modal -->
+    <div id="uac-modal" class="hidden fixed inset-0 z-[270] bg-black/75 flex items-center justify-center p-4">
+      <div class="w-full max-w-md rounded-xl overflow-hidden shadow-2xl border border-sky-300 bg-white text-slate-900">
+        <div class="bg-gradient-to-r from-sky-600 to-blue-800 text-white px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-2 font-bold text-sm">
+            <i class="fa-solid fa-window-maximize text-sky-200"></i>
+            <span>User Account Control</span>
+          </div>
+          <span class="text-[11px] bg-white/15 px-2 py-0.5 rounded">Verified Publisher: Unknown</span>
+        </div>
+        <div class="p-5 space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-lg bg-amber-100 border border-amber-300 flex items-center justify-center text-amber-600 text-xl shrink-0">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Smart AI.exe can make changes to your computer</h3>
+              <p class="text-xs text-slate-600 mt-1">
+                Program name: <strong>Smart AI.exe</strong><br />
+                Do you want to allow this unknown program from an unknown publisher to make changes to your computer?
+              </p>
+            </div>
+          </div>
+          <div class="flex justify-end gap-2.5 pt-2 border-t border-slate-200">
+            <button
+              type="button"
+              onclick="handleUACDecision(true)"
+              class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow cursor-pointer"
+            >
+              Yes
+            </button>
+            <button
+              type="button"
+              onclick="handleUACDecision(false)"
+              class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer"
+            >
+              No
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Defender Disabled & Debt Warning Modal -->
+    <div id="defender-disabled-modal" class="hidden fixed inset-0 z-[137] bg-red-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-md rounded-2xl bg-slate-950 text-white border-2 border-rose-500 shadow-2xl p-5 space-y-4">
+        <div class="flex items-center gap-3 text-rose-400">
+          <i class="fa-solid fa-shield-xmark text-3xl"></i>
+          <div>
+            <h3 class="text-base font-bold text-white">MacroFlash Defender has been disabled</h3>
+            <p class="text-xs text-rose-300">Malicious payload executed by Smart AI.exe!</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Real-time protection was turned off and your bank account has been drained into <strong class="text-rose-400 font-mono">DEBT (-$2,500.00)</strong>. Critical kernel instability detected...
+        </p>
+        <button
+          type="button"
+          onclick="triggerBlueScreenOfDeath()"
+          class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow cursor-pointer"
+        >
+          Continue (System Crash)
+        </button>
+      </div>
+    </div>
+
+    <div id="bsod-screen" class="hidden fixed inset-0 z-[150] bg-[#001188] text-white font-mono p-6 sm:p-12 flex flex-col justify-between overflow-y-auto">
+      <div class="max-w-3xl space-y-4 text-xs sm:text-sm leading-relaxed">
+        <div class="inline-block bg-white text-[#001188] px-2.5 py-0.5 font-bold">
+          WINDY 7 STOP ERROR
+        </div>
+        <p>A problem has been detected and Windy 7 has been shut down to prevent damage to your computer.</p>
+        <p class="font-bold text-sky-200">SMART_AI_KERNEL_INTRUSION_AND_MACROFLASH_DEFENDER_TAMPER</p>
+        <p>Windy 7 is collecting crash dump data and preparing to reboot into <strong>Safe Mode</strong> while preserving your current bank balance.</p>
+        <div class="pt-2 space-y-1 text-sky-100">
+          <div>*** STOP: 0x000000ED (0xFFFFFA8007C41010, 0xFFFFFFFFC0000032, 0x0000000000000000, 0x0000000000000000)</div>
+          <div id="bsod-progress-text" class="font-bold text-amber-300 pt-2">
+            Collecting crash dump &amp; preparing Safe Mode recovery: 0% (Elapsed: 0s / 60s)
+          </div>
+        </div>
+      </div>
+      <div class="max-w-3xl pt-6 border-t border-white/25 text-xs text-sky-200">
+        Automatic Safe Mode reboot in progress (60-second recovery cycle)...
+      </div>
+    </div>
+
+    <div id="power-overlay" class="hidden fixed inset-0 z-[145] bg-black text-white flex flex-col items-center justify-center p-6 text-center space-y-4">
+      <div id="power-spinner" class="w-10 h-10 border-4 border-sky-400 border-t-transparent rounded-full animate-spin"></div>
+      <div id="power-message" class="text-sm sm:text-base font-semibold tracking-wide">Shutting down...</div>
+      <button id="btn-power-on" type="button" onclick="bootUpPC()" class="hidden px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold shadow-lg cursor-pointer">
+        <i class="fa-solid fa-power-off mr-1.5"></i> Turn On Computer
+      </button>
+    </div>
+
+    <div id="locked-toast" class="hidden fixed bottom-14 left-1/2 -translate-x-1/2 z-[140] bg-slate-900/95 text-white border border-white/25 px-4 py-2 rounded-full text-xs font-medium shadow-xl">
+      <i class="fa-solid fa-lock text-amber-400 mr-1.5"></i>
+      <span id="locked-toast-msg">This feature is locked in this simulation.</span>
+    </div>
+
+  </div>
+
+  <script>
+    const INITIAL_BANK = 1000.00;
+    const DEBT_BANK = -2500.00;
+    const BSOD_DURATION_SECONDS = 60;
+    const AI_DOWNLOAD_SECONDS = 20;
+    const MCCOFFEE_DOWNLOAD_SECONDS = 10;
+    const MINECOINS_PER_SECOND = INITIAL_BANK / 3600;
+
+    function createInitialExplorerFolders() {
+      return {
+        Desktop: [
+          { id: 'f-1', name: 'Readme_Notes.txt', type: 'Text Document', size: '4 KB', date: '12/8/2026' },
+          { id: 'f-2', name: 'Budget_2026.xlsx', type: 'Spreadsheet', size: '18 KB', date: '12/6/2026' }
+        ],
+        Downloads: [
+          { id: 'f-3', name: 'Wallpapers_Pack.zip', type: 'Compressed Archive', size: '14.2 MB', date: '12/5/2026' }
+        ],
+        Documents: [
+          { id: 'f-5', name: 'Achievements.ach', type: 'Achievements & Badges', size: '5 Badges', date: '12/8/2026', isAchievementsFile: true },
+          { id: 'f-6', name: 'Account_Recovery_Checklist.docx', type: 'Word Document', size: '24 KB', date: '12/7/2026' }
+        ],
+        Pictures: [
+          { id: 'f-8', name: 'Harmony_Wallpaper.jpg', type: 'JPEG Image', size: '1.8 MB', date: '11/30/2026' }
+        ]
+      };
+    }
+
+    const ACHIEVEMENT_DEFS = [
+      {
+        id: 'oops_wrong_download',
+        title: 'Oops! Wrong Download Button!',
+        description: 'You clicked one of the fake bank-permission trap buttons instead of the real Smart AI installer.',
+        badgeLabel: 'TRAP CLICKER',
+        badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-400/50',
+        icon: 'fa-hand-pointer'
+      },
+      {
+        id: 'got_a_virus_in_debt',
+        title: 'I Got a Virus! And I am in Dept!',
+        description: 'You allowed Smart AI.exe to run, disabling MacroFlash Defender and sending your bank balance into debt.',
+        badgeLabel: 'INFECTED & IN DEBT',
+        badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-400/50',
+        icon: 'fa-biohazard'
+      },
+      {
+        id: 'protected_my_pc',
+        title: 'I protected my PC!',
+        description: 'McCoffee Antivirus quarantined Smart AI.exe and kept your Windy 7 PC and bank safe.',
+        badgeLabel: 'SHIELD GUARDIAN',
+        badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50',
+        icon: 'fa-shield-halved'
+      },
+      {
+        id: 'i_give_up',
+        title: 'I give up!',
+        description: 'After booting into Safe Mode, you triggered a Fresh Restart back to the start of Windy 7.',
+        badgeLabel: 'FRESH RESET',
+        badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-400/50',
+        icon: 'fa-flag'
+      },
+      {
+        id: 'survival_instincts',
+        title: "I've got survival instincts!",
+        description: 'You saved your PC and restored your bank balance from Safe Mode without installing a third-party antivirus app.',
+        badgeLabel: 'SURVIVOR',
+        badgeColor: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/50',
+        icon: 'fa-bolt'
+      },
+      {
+        id: 'too_greedy_of_money',
+        title: 'Too Greedy of money',
+        description: 'You reached $2,000.00 or more in your bank account.',
+        badgeLabel: '$2,000+ CLUB',
+        badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50',
+        icon: 'fa-sack-dollar'
+      },
+      {
+        id: 'you_are_rich',
+        title: 'You are rich!',
+        description: 'You reached $5,000.00 or more in your bank account!',
+        hint: 'Try to be patient and you will reach your goal!',
+        secret: true,
+        badgeLabel: 'MILLIONAIRE MINDSET',
+        badgeColor: 'bg-yellow-500/20 text-yellow-300 border-yellow-400/50',
+        icon: 'fa-crown'
+      },
+      {
+        id: 'do_not_care_about_money',
+        title: 'I do not care about my money!',
+        description: 'You stayed at $0.00 for 5 whole minutes or in debt for 2 whole minutes.',
+        badgeLabel: 'UNBOTHERED',
+        badgeColor: 'bg-slate-500/20 text-slate-300 border-slate-400/50',
+        icon: 'fa-hourglass-half'
+      },
+      {
+        id: 'too_kind',
+        title: 'Too kind!',
+        description: 'You donated all of your money to the Windy Donate app.',
+        badgeLabel: 'GENEROUS SOUL',
+        badgeColor: 'bg-pink-500/20 text-pink-300 border-pink-400/50',
+        icon: 'fa-hand-holding-heart'
+      },
+      {
+        id: 'weird_document',
+        title: 'What a weird document!',
+        description: 'You found the 10% chance document titled "Business Meeting" while creating files.',
+        hint: 'Try to fill your storage',
+        secret: true,
+        badgeLabel: 'EASTER EGG',
+        badgeColor: 'bg-indigo-500/20 text-indigo-300 border-indigo-400/50',
+        icon: 'fa-file-circle-question'
+      }
+    ];
+
+    function generateRandomPayDollarEmail() {
+      const code = Math.floor(1000 + Math.random() * 9000);
+      const dept = ['support', 'helpdesk', 'care', 'desk'][Math.floor(Math.random() * 4)];
+      return `paydollar.${dept}${code}@bmail.com`;
+    }
+
+    function generateRandom2FACode() {
+      return String(Math.floor(100000 + Math.random() * 900000));
+    }
+
+    const state = {
+      bankBalance: INITIAL_BANK,
+      minecoins: 0,
+      btcUsdRate: 1.00,
+      btcChangePct: 0.00,
+      isMining: false,
+      isSafeMode: false,
+      defenderDisabled: false,
+      smartAIVirusPresent: false,
+      mccoffeeInstalled: false,
+      usedThirdPartyAntivirusInCycle: false,
+      viewingAchievementsFile: false,
+      aeroTheme: 'ocean',
+      aeroThemeName: 'Ocean Blue',
+      aeroOpacity: 90,
+      aeroBlur: true,
+      unlockedAchievements: {},
+      payDollarEmail: generateRandomPayDollarEmail(),
+      twoFACode: generateRandom2FACode(),
+      googleFirstChar: null,
+      googleTargetPhrase: '',
+      googleTypedIndex: 0,
+      gmailSentCount: 0,
+      chromeHistory: ['chrome-view-google'],
+      realDownloadButtonIndex: Math.floor(Math.random() * 10),
+      highestZ: 45,
+      isChromeMaximized: false,
+      explorerFolder: 'Desktop',
+      selectedFileId: null,
+      explorerFolders: createInitialExplorerFolders()
+    };
+
+    let miningInterval = null;
+    let marketTickerInterval = null;
+    let aiDownloadInterval = null;
+    let mccoffeeDownloadInterval = null;
+    let bsodInterval = null;
+    let gmailReplyInterval = null;
+    let achievementToastTimeout = null;
+    let lockedToastTimeout = null;
+
+    function unlockAchievement(id) {
+      if (state.unlockedAchievements[id]) return;
+      const def = ACHIEVEMENT_DEFS.find(a => a.id === id);
+      if (!def) return;
+      state.unlockedAchievements[id] = true;
+
+      const toast = document.getElementById('achievement-toast');
+      const titleEl = document.getElementById('achievement-toast-title');
+      const descEl = document.getElementById('achievement-toast-desc');
+      if (toast && titleEl && descEl) {
+        titleEl.textContent = def.title;
+        descEl.textContent = def.description;
+        toast.classList.remove('hidden');
+        clearTimeout(achievementToastTimeout);
+        achievementToastTimeout = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 4200);
+      }
+
+      if (state.viewingAchievementsFile && !document.getElementById('win-explorer')?.classList.contains('hidden')) {
+        renderAchievementsViewer();
+      }
+    }
+
+    function checkWealthAndBalanceAchievements() {
+      if (state.bankBalance >= 2000) unlockAchievement('too_greedy_of_money');
+      if (state.bankBalance >= 5000) unlockAchievement('you_are_rich');
+    }
+
+    let secondsAtZero = 0;
+    let secondsInDebt = 0;
+    setInterval(() => {
+      const bsod = document.getElementById('bsod-screen');
+      const onBSOD = bsod && !bsod.classList.contains('hidden');
+      if (onBSOD) return;
+
+      if (Math.abs(state.bankBalance) < 0.005) {
+        secondsAtZero += 1;
+        secondsInDebt = 0;
+        if (secondsAtZero >= 300) unlockAchievement('do_not_care_about_money');
+      } else if (state.bankBalance < -0.005) {
+        secondsInDebt += 1;
+        secondsAtZero = 0;
+        if (secondsInDebt >= 120) unlockAchievement('do_not_care_about_money');
+      } else {
+        secondsAtZero = 0;
+        secondsInDebt = 0;
+      }
+    }, 1000);
+
+    function fillMaxDonationAmount() {
+      const inp = document.getElementById('donate-amount-input');
+      if (inp) inp.value = Math.max(0, state.bankBalance).toFixed(2);
+    }
+
+    function submitDonationAmount() {
+      const inp = document.getElementById('donate-amount-input');
+      const fb = document.getElementById('donate-feedback');
+      const amount = Number(inp?.value);
+
+      if (!amount || amount <= 0) {
+        if (fb) fb.textContent = 'Please enter a valid positive USD amount to donate.';
+        return;
+      }
+      if (state.bankBalance <= 0) {
+        if (fb) fb.textContent = 'You do not have money in your bank account to donate.';
+        return;
+      }
+      if (amount > state.bankBalance) {
+        if (fb) fb.textContent = `You only have ${formatCurrency(state.bankBalance)} available.`;
+        return;
+      }
+
+      const donatedAll = Math.abs(state.bankBalance - amount) < 0.005;
+      state.bankBalance = Math.max(0, state.bankBalance - amount);
+      if (inp) inp.value = '';
+      updateFinancialUI();
+
+      if (donatedAll) {
+        unlockAchievement('too_kind');
+      }
+      if (fb) {
+        fb.textContent = `Thank you! You donated ${formatCurrency(amount)} to Windy Community Relief.`;
+      }
+    }
+
+    function setAeroTheme(themeKey, label) {
+      state.aeroTheme = themeKey;
+      state.aeroThemeName = label;
+      document.body.classList.remove('aero-theme-ocean', 'aero-theme-emerald', 'aero-theme-violet', 'aero-theme-crimson');
+      document.body.classList.add(`aero-theme-${themeKey}`);
+      const activeLabel = document.getElementById('aero-active-theme-label');
+      if (activeLabel) activeLabel.textContent = label;
+    }
+
+    function setAeroOpacity(val) {
+      const num = Math.max(55, Math.min(100, Number(val) || 90));
+      state.aeroOpacity = num;
+      const lbl = document.getElementById('aero-opacity-label');
+      if (lbl) lbl.textContent = `${num}%`;
+      document.querySelectorAll('.aero-window').forEach(win => {
+        win.style.opacity = String(num / 100);
+      });
+    }
+
+    function toggleAeroBlur(enabled) {
+      state.aeroBlur = Boolean(enabled);
+      if (state.aeroBlur) {
+        document.body.classList.remove('aero-glass-off');
+      } else {
+        document.body.classList.add('aero-glass-off');
+      }
+    }
+
+    function syncTaskbarVisibility() {
+      const tb = document.getElementById('win7-taskbar');
+      const bsod = document.getElementById('bsod-screen');
+      if (!tb) return;
+      const onBSOD = bsod && !bsod.classList.contains('hidden');
+      if (onBSOD) {
+        tb.classList.add('taskbar-bsod-hidden');
+      } else {
+        tb.classList.remove('taskbar-bsod-hidden');
+      }
+    }
+
+    function updateClock() {
+      const now = new Date();
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12;
+      if (hours === 0) hours = 12;
+      const dateStr = `${now.getMonth() + 1}/${now.getDate()}/${now.getFullYear()}`;
+      const clockEl = document.getElementById('win7-clock');
+      if (clockEl) {
+        clockEl.innerHTML = `<div>${hours}:${minutes} ${ampm}</div><div class="text-[10px] text-sky-100">${dateStr}</div>`;
+      }
+    }
+
+    function formatCurrency(val) {
+      const sign = val < 0 ? '-' : '';
+      return `${sign}$${Math.abs(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function updateFinancialUI() {
+      const hudBank = document.getElementById('hud-bank');
+      const hudMc = document.getElementById('hud-minecoins');
+      const minerMc = document.getElementById('miner-mc-balance');
+      const minerVal = document.getElementById('miner-mc-value');
+      const ratePill = document.getElementById('live-btc-rate-pill');
+      const trendEl = document.getElementById('live-btc-trend');
+
+      if (hudBank) {
+        hudBank.textContent = formatCurrency(state.bankBalance);
+        hudBank.className = state.bankBalance < 0
+          ? 'font-mono font-bold text-rose-400'
+          : (state.bankBalance === 0 ? 'font-mono font-bold text-amber-300' : 'font-mono font-bold text-emerald-400');
+      }
+      checkWealthAndBalanceAchievements();
+      if (hudMc) hudMc.textContent = `${state.minecoins.toFixed(4)} MC`;
+      if (minerMc) minerMc.textContent = `${state.minecoins.toFixed(4)} MC`;
+
+      const liveUsdValue = state.minecoins * state.btcUsdRate;
+      if (minerVal) {
+        minerVal.textContent = `≈ $${liveUsdValue.toFixed(2)} USD (Live Rate: $${state.btcUsdRate.toFixed(4)} / MC)`;
+      }
+      if (ratePill) {
+        const up = state.btcChangePct >= 0;
+        const sign = up ? '+' : '';
+        ratePill.textContent = `$${state.btcUsdRate.toFixed(4)} USD (${sign}${state.btcChangePct.toFixed(2)}%)`;
+        ratePill.className = up ? 'font-mono font-bold text-emerald-400' : 'font-mono font-bold text-rose-400';
+      }
+      if (trendEl) {
+        trendEl.textContent = state.btcChangePct >= 0 ? 'Bullish Tick ▲' : 'Bearish Tick ▼';
+      }
+    }
+
+    function startLiveMarketTicker() {
+      clearInterval(marketTickerInterval);
+      marketTickerInterval = setInterval(() => {
+        const deltaPct = (Math.random() - 0.49) * 0.035;
+        state.btcUsdRate = Math.max(0.45, Math.min(2.40, state.btcUsdRate * (1 + deltaPct)));
+        state.btcChangePct = ((state.btcUsdRate - 1.00) / 1.00) * 100;
+        updateFinancialUI();
+      }, 2000);
+    }
+
+    function updateDesktopModeBadge() {
+      const root = document.getElementById('desktop-root');
+      const badge = document.getElementById('mode-badge');
+      const safeBanner = document.getElementById('safemode-banner');
+      const trayDef = document.getElementById('tray-defender-status');
+
+      if (!root) return;
+
+      if (state.isSafeMode) {
+        root.classList.add('win7-safemode-wallpaper');
+        if (badge) {
+          badge.innerHTML = `<i class="fa-solid fa-shield-halved text-amber-400"></i><span>Windy 7 — SAFE MODE</span>`;
+          badge.className = 'bg-amber-950/90 text-amber-200 border border-amber-400/50 rounded-lg px-2.5 py-1.5 text-xs font-bold shadow-lg flex items-center gap-1.5';
+        }
+        if (safeBanner) safeBanner.classList.remove('hidden');
+      } else {
+        root.classList.remove('win7-safemode-wallpaper');
+        if (badge) {
+          badge.innerHTML = `<i class="fa-solid fa-window-maximize text-sky-300"></i><span>Windy 7 Home Premium</span>`;
+          badge.className = 'bg-sky-950/85 text-sky-200 border border-sky-400/40 rounded-lg px-2.5 py-1.5 text-xs font-semibold shadow-lg backdrop-blur-md flex items-center gap-1.5';
+        }
+        if (safeBanner) safeBanner.classList.add('hidden');
+      }
+
+      if (trayDef) {
+        if (state.defenderDisabled) {
+          trayDef.className = 'text-rose-300 font-semibold';
+          trayDef.innerHTML = `<i class="fa-solid fa-shield-xmark"></i>`;
+        } else {
+          trayDef.className = 'text-emerald-300 font-medium';
+          trayDef.innerHTML = `<i class="fa-solid fa-shield-check"></i>`;
+        }
+      }
+
+      syncPayDollarEmailDisplay();
+      syncSettingsUI();
+    }
+
+    function handleLockedClick(el, label) {
+      if (el && el.classList) {
+        el.classList.remove('shake-locked');
+        void el.offsetWidth;
+        el.classList.add('shake-locked');
+      }
+      const toast = document.getElementById('locked-toast');
+      const msg = document.getElementById('locked-toast-msg');
+      if (toast && msg) {
+        msg.textContent = `"${label}" is locked in this Windy 7 simulation.`;
+        toast.classList.remove('hidden');
+        clearTimeout(lockedToastTimeout);
+        lockedToastTimeout = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2000);
+      }
+    }
+
+    function clampWindowToViewport(win) {
+      if (!win || win.classList.contains('hidden')) return;
+      const taskbarHeight = 40;
+      if (win.id === 'win-chrome' && state.isChromeMaximized) {
+        win.style.top = '0px';
+        win.style.left = '0px';
+        win.style.width = `${window.innerWidth}px`;
+        win.style.height = `${Math.max(200, window.innerHeight - taskbarHeight)}px`;
+        return;
+      }
+
+      const topSafeMargin = 0;
+      const sideMargin = 4;
+      const maxAllowedWidth = Math.max(280, window.innerWidth - sideMargin * 2);
+      const maxAllowedHeight = Math.max(220, window.innerHeight - taskbarHeight);
+
+      if (win.offsetWidth > maxAllowedWidth) win.style.width = `${maxAllowedWidth}px`;
+      if (win.offsetHeight > maxAllowedHeight) win.style.height = `${maxAllowedHeight}px`;
+
+      const rect = win.getBoundingClientRect();
+      const maxLeft = Math.max(sideMargin, window.innerWidth - win.offsetWidth - sideMargin);
+      const maxTop = Math.max(topSafeMargin, window.innerHeight - taskbarHeight - win.offsetHeight);
+
+      win.style.left = `${Math.min(Math.max(sideMargin, rect.left), maxLeft)}px`;
+      win.style.top = `${Math.min(Math.max(topSafeMargin, rect.top), maxTop)}px`;
+    }
+
+    function clampAllWindowsToViewport() {
+      document.querySelectorAll('.aero-window').forEach(win => clampWindowToViewport(win));
+    }
+
+    function openApp(appName) {
+      closeStartMenu();
+      const win = document.getElementById(`win-${appName}`);
+      const tb = document.getElementById(`tb-${appName}`);
+      if (!win) return;
+      win.classList.remove('hidden');
+      if (tb) tb.classList.add('active-app');
+      focusWindow(`win-${appName}`);
+      clampWindowToViewport(win);
+
+      if (appName === 'chrome') {
+        setTimeout(() => {
+          const inp = document.getElementById('google-search-input');
+          if (inp && !document.getElementById('chrome-view-google').classList.contains('hidden')) {
+            inp.focus();
+          }
+        }, 50);
+      } else if (appName === 'explorer') {
+        renderExplorerContent();
+      } else if (appName === 'settings') {
+        syncSettingsUI();
+      }
+    }
+
+    function closeApp(appName) {
+      const win = document.getElementById(`win-${appName}`);
+      const tb = document.getElementById(`tb-${appName}`);
+      if (win) win.classList.add('hidden');
+      if (tb) tb.classList.remove('active-app');
+    }
+
+    function minimizeApp(appName) {
+      const win = document.getElementById(`win-${appName}`);
+      if (win) win.classList.add('hidden');
+    }
+
+    function minimizeAllWindows() {
+      ['chrome', 'minecoins', 'settings', 'explorer', 'donate'].forEach(app => minimizeApp(app));
+    }
+
+    function toggleAppFromTaskbar(appName) {
+      const win = document.getElementById(`win-${appName}`);
+      if (!win) return;
+      if (win.classList.contains('hidden')) {
+        openApp(appName);
+      } else if (Number(win.style.zIndex || 40) < state.highestZ) {
+        focusWindow(`win-${appName}`);
+      } else {
+        minimizeApp(appName);
+      }
+    }
+
+    window.toggleAppFromTaskbar = toggleAppFromTaskbar;
+
+    function focusWindow(winId) {
+      const win = document.getElementById(winId);
+      if (!win) return;
+      state.highestZ += 1;
+      win.style.zIndex = state.highestZ;
+      document.querySelectorAll('.taskbar-btn').forEach(btn => btn.classList.remove('active-app'));
+      const app = win.getAttribute('data-app');
+      const tb = document.getElementById(`tb-${app}`);
+      if (tb) tb.classList.add('active-app');
+    }
+
+    function toggleMaximizeChrome() {
+      const win = document.getElementById('win-chrome');
+      if (!win) return;
+      state.isChromeMaximized = !state.isChromeMaximized;
+      const taskbarHeight = 40;
+      if (state.isChromeMaximized) {
+        win.style.top = '0px';
+        win.style.left = '0px';
+        win.style.width = `${window.innerWidth}px`;
+        win.style.height = `${Math.max(200, window.innerHeight - taskbarHeight)}px`;
+        win.style.maxWidth = '100vw';
+        win.style.maxHeight = `${Math.max(200, window.innerHeight - taskbarHeight)}px`;
+        win.style.borderRadius = '0px';
+      } else {
+        win.style.top = '24px';
+        win.style.left = '24px';
+        win.style.width = '';
+        win.style.height = '';
+        win.style.maxWidth = '';
+        win.style.maxHeight = '';
+        win.style.borderRadius = '';
+        clampWindowToViewport(win);
+      }
+      focusWindow('win-chrome');
+    }
+
+    function setupDraggableWindows() {
+      document.querySelectorAll('.aero-window').forEach(win => {
+        const handle = win.querySelector('.win-drag-handle');
+        if (!handle) return;
+
+        let dragging = false;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        handle.addEventListener('mousedown', (e) => {
+          if (e.target.closest('button')) return;
+          if (win.id === 'win-chrome' && state.isChromeMaximized) return;
+          dragging = true;
+          focusWindow(win.id);
+          const rect = win.getBoundingClientRect();
+          offsetX = e.clientX - rect.left;
+          offsetY = e.clientY - rect.top;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!dragging) return;
+          const maxX = Math.max(4, window.innerWidth - win.offsetWidth - 4);
+          const maxY = Math.max(0, window.innerHeight - 40 - win.offsetHeight);
+          win.style.left = `${Math.min(Math.max(4, e.clientX - offsetX), maxX)}px`;
+          win.style.top = `${Math.min(Math.max(0, e.clientY - offsetY), maxY)}px`;
+        });
+
+        window.addEventListener('mouseup', () => {
+          dragging = false;
+        });
+      });
+    }
+
+    function openExplorerTo(target) {
+      openApp('explorer');
+      if (target === 'my-pc') {
+        selectExplorerFolder('My PC');
+      } else {
+        selectExplorerFolder(state.explorerFolder === 'My PC' ? 'Desktop' : state.explorerFolder);
+      }
+    }
+
+    function selectExplorerFolder(folderName) {
+      state.explorerFolder = folderName;
+      state.selectedFileId = null;
+      state.viewingAchievementsFile = false;
+
+      document.querySelectorAll('.exp-nav-btn').forEach(btn => {
+        const target = btn.getAttribute('data-exp-nav');
+        btn.className = target === folderName
+          ? 'exp-nav-btn w-full flex items-center gap-2 px-2 py-1.5 rounded bg-sky-100 text-sky-900 font-semibold text-left cursor-pointer'
+          : 'exp-nav-btn w-full flex items-center gap-2 px-2 py-1.5 rounded hover:bg-slate-200/70 text-slate-700 text-left cursor-pointer';
+      });
+
+      renderExplorerContent();
+    }
+
+    function openAchievementsFile() {
+      state.viewingAchievementsFile = true;
+      renderAchievementsViewer();
+    }
+
+    function renderAchievementsViewer() {
+      const listEl = document.getElementById('explorer-file-list');
+      const crumbEl = document.getElementById('explorer-breadcrumb');
+      const countEl = document.getElementById('explorer-status-count');
+      const selEl = document.getElementById('explorer-selected-label');
+      if (!listEl || !crumbEl || !countEl || !selEl) return;
+
+      const unlockedCount = ACHIEVEMENT_DEFS.filter(a => state.unlockedAchievements[a.id]).length;
+      crumbEl.textContent = `Libraries ▸ ${state.explorerFolder} ▸ Achievements.ach`;
+      countEl.textContent = `${unlockedCount} / ${ACHIEVEMENT_DEFS.length} Achievements Unlocked`;
+      selEl.textContent = 'Viewing Achievements & Badges';
+
+      listEl.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between bg-slate-900 text-white px-3.5 py-2.5 rounded-xl">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-trophy text-amber-400"></i>
+              <span class="font-bold text-xs sm:text-sm">Windy 7 Achievements &amp; Badges</span>
+            </div>
+            <button type="button" onclick="state.viewingAchievementsFile = false; renderExplorerContent();" class="text-[11px] bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded cursor-pointer">
+              Back to Folder
+            </button>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5">
+            ${ACHIEVEMENT_DEFS.map(ach => {
+              const unlocked = Boolean(state.unlockedAchievements[ach.id]);
+              const hiddenSecret = ach.secret && !unlocked;
+              const displayTitle = hiddenSecret ? '??? (Secret Achievement)' : ach.title;
+              const displayDesc = hiddenSecret ? `Hint: "${ach.hint}"` : ach.description;
+              return `
+                <div class="p-3 rounded-xl border ${unlocked ? 'border-amber-300 bg-amber-50/70' : 'border-slate-200 bg-slate-50 opacity-75'} flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-lg ${unlocked ? 'bg-amber-400 text-slate-950' : 'bg-slate-200 text-slate-500'} flex items-center justify-center shrink-0 mt-0.5">
+                      <i class="fa-solid ${hiddenSecret ? 'fa-question' : ach.icon}"></i>
+                    </div>
+                    <div class="min-w-0">
+                      <div class="font-bold text-xs sm:text-sm text-slate-900 flex flex-wrap items-center gap-2">
+                        <span>${displayTitle}</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full border font-mono ${unlocked ? ach.badgeColor : 'bg-slate-200 text-slate-600 border-slate-300'}">
+                          ${unlocked ? ach.badgeLabel : (hiddenSecret ? 'SECRET ?' : 'LOCKED')}
+                        </span>
+                      </div>
+                      <p class="text-[11px] text-slate-600 mt-0.5 leading-relaxed">${displayDesc}</p>
+                    </div>
+                  </div>
+                  <span class="text-[11px] font-bold shrink-0 ${unlocked ? 'text-emerald-700' : 'text-slate-400'}">
+                    ${unlocked ? 'Unlocked' : 'Locked'}
+                  </span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExplorerContent() {
+      if (state.viewingAchievementsFile) {
+        renderAchievementsViewer();
+        return;
+      }
+
+      const listEl = document.getElementById('explorer-file-list');
+      const crumbEl = document.getElementById('explorer-breadcrumb');
+      const countEl = document.getElementById('explorer-status-count');
+      const selEl = document.getElementById('explorer-selected-label');
+      if (!listEl || !crumbEl || !countEl || !selEl) return;
+
+      if (state.explorerFolder === 'My PC') {
+        crumbEl.textContent = 'Computer ▸ My PC';
+        countEl.textContent = '1 drive (Restricted)';
+        selEl.textContent = 'Access to My PC is restricted';
+        listEl.innerHTML = `
+          <div class="p-3 space-y-3">
+            <div class="rounded-lg border border-amber-300 bg-amber-50 p-3 text-amber-900 flex items-center gap-2.5">
+              <i class="fa-solid fa-lock text-amber-600 text-base"></i>
+              <div>
+                <div class="font-bold">My PC Drives Are Protected</div>
+                <div class="text-[11px] text-amber-800">System drives inside My PC cannot be opened or modified.</div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      crumbEl.textContent = `Libraries ▸ ${state.explorerFolder}`;
+      const files = state.explorerFolders[state.explorerFolder] || [];
+      countEl.textContent = `${files.length} item${files.length === 1 ? '' : 's'}`;
+      const selectedObj = files.find(f => f.id === state.selectedFileId);
+      selEl.textContent = selectedObj ? `Selected: ${selectedObj.name}` : 'No item selected';
+
+      listEl.innerHTML = files.map(file => {
+        const isSelected = file.id === state.selectedFileId;
+        const clickAction = file.isAchievementsFile ? `openAchievementsFile()` : `selectExplorerFile('${file.id}')`;
+        const iconClass = file.isAchievementsFile ? 'fa-trophy text-amber-500' : 'fa-file-lines text-blue-600';
+        return `
+          <div onclick="${clickAction}" class="px-2.5 py-2 flex items-center justify-between gap-2 rounded cursor-pointer transition ${isSelected ? 'bg-sky-100 border border-sky-300' : 'hover:bg-slate-50'}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <i class="fa-solid ${iconClass} text-sm shrink-0"></i>
+              <div class="min-w-0">
+                <div class="font-semibold text-slate-800 truncate flex items-center gap-2">
+                  <span>${file.name}</span>
+                  ${file.isAchievementsFile ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Click to Open</span>' : ''}
+                </div>
+                <div class="text-[10px] text-slate-500">${file.type} • ${file.date}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[11px] text-slate-500 font-mono">${file.size}</span>
+              ${file.isAchievementsFile ? '' : `
+                <button type="button" onclick="event.stopPropagation(); deleteExplorerFileById('${file.id}')" class="px-2 py-1 rounded bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white text-[11px] font-semibold cursor-pointer transition" title="Delete file">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectExplorerFile(fileId) {
+      state.selectedFileId = fileId;
+      renderExplorerContent();
+    }
+
+    function deleteExplorerFileById(fileId) {
+      const list = state.explorerFolders[state.explorerFolder] || [];
+      const idx = list.findIndex(f => f.id === fileId);
+      if (idx !== -1) {
+        list.splice(idx, 1);
+        if (state.selectedFileId === fileId) state.selectedFileId = null;
+        renderExplorerContent();
+      }
+    }
+
+    function deleteSelectedExplorerFile() {
+      if (!state.selectedFileId) return;
+      deleteExplorerFileById(state.selectedFileId);
+    }
+
+    function createNewExplorerFile() {
+      if (state.explorerFolder === 'My PC') return;
+      const list = state.explorerFolders[state.explorerFolder];
+      if (!list) return;
+      const isWeirdDoc = Math.random() < 0.1;
+      const num = list.length + 1;
+      const newFile = isWeirdDoc
+        ? {
+            id: `f-${Date.now()}`,
+            name: 'Business Meeting',
+            type: 'Strange Document',
+            size: '666 KB',
+            date: '12/8/2026'
+          }
+        : {
+            id: `f-${Date.now()}`,
+            name: `New_Document_${num}.txt`,
+            type: 'Text Document',
+            size: '1 KB',
+            date: '12/8/2026'
+          };
+      list.push(newFile);
+      state.selectedFileId = newFile.id;
+      if (isWeirdDoc) {
+        unlockAchievement('weird_document');
+      }
+      renderExplorerContent();
+    }
+    function stopAllBackgroundProcesses() {
+      clearInterval(miningInterval);
+      clearInterval(marketTickerInterval);
+      clearInterval(aiDownloadInterval);
+      clearInterval(mccoffeeDownloadInterval);
+      clearInterval(gmailReplyInterval);
+      state.isMining = false;
+      const toggleBtnLabel = document.getElementById('miner-btn-label');
+      if (toggleBtnLabel) toggleBtnLabel.textContent = 'Start Mining';
+    }
+
+    function fullFreshRestart() {
+      if (state.isSafeMode) unlockAchievement('i_give_up');
+
+      stopAllBackgroundProcesses();
+      clearInterval(bsodInterval);
+
+      state.bankBalance = INITIAL_BANK;
+      state.minecoins = 0;
+      state.btcUsdRate = 1.00;
+      state.btcChangePct = 0.00;
+      state.isMining = false;
+      state.isSafeMode = false;
+      state.defenderDisabled = false;
+      state.smartAIVirusPresent = false;
+      state.mccoffeeInstalled = false;
+      state.usedThirdPartyAntivirusInCycle = false;
+      state.viewingAchievementsFile = false;
+      state.payDollarEmail = generateRandomPayDollarEmail();
+      state.twoFACode = generateRandom2FACode();
+      state.googleFirstChar = null;
+      state.googleTargetPhrase = '';
+      state.googleTypedIndex = 0;
+      state.gmailSentCount = 0;
+      state.realDownloadButtonIndex = Math.floor(Math.random() * 10);
+      state.explorerFolder = 'Desktop';
+      state.selectedFileId = null;
+      state.explorerFolders = createInitialExplorerFolders();
+      secondsAtZero = 0;
+      secondsInDebt = 0;
+
+      document.getElementById('desktop-root')?.classList.remove('virus-glitch-active');
+      document.getElementById('bsod-screen')?.classList.add('hidden');
+      syncTaskbarVisibility();
+
+      ['uac-modal', 'defender-disabled-modal', 'bank-trap-modal', 'mccoffee-toast', 'power-overlay', 'gmail-sent-cs-row', 'gmail-2fa-box'].forEach(id => {
+        document.getElementById(id)?.classList.add('hidden');
+      });
+
+      const sentBadge = document.getElementById('gmail-sent-badge');
+      if (sentBadge) sentBadge.textContent = '0';
+
+      ['chrome', 'minecoins', 'settings', 'explorer', 'donate'].forEach(app => closeApp(app));
+      closeStartMenu();
+      resetChromeToGoogle();
+      updateFinancialUI();
+      updateDesktopModeBadge();
+      startLiveMarketTicker();
+    }
+
+    function closeStartMenu() {
+      const menu = document.getElementById('start-menu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    function bootUpPC() {
+      const overlay = document.getElementById('power-overlay');
+      if (overlay) overlay.classList.add('hidden');
+    }
+
+    function toggleMining() {
+      const label = document.getElementById('miner-btn-label');
+      const fb = document.getElementById('miner-feedback');
+      if (!state.isMining) {
+        state.isMining = true;
+        if (label) label.textContent = 'Stop Mining';
+        if (fb) fb.textContent = 'Mining Minecoins — USD value changes live with market fluctuations.';
+        miningInterval = setInterval(() => {
+          state.minecoins += MINECOINS_PER_SECOND;
+          updateFinancialUI();
+        }, 1000);
+      } else {
+        state.isMining = false;
+        clearInterval(miningInterval);
+        if (label) label.textContent = 'Start Mining';
+      }
+    }
+
+    function cashOutMinecoins() {
+      const fb = document.getElementById('miner-feedback');
+      if (state.minecoins <= 0.0001) {
+        if (fb) fb.textContent = 'No Minecoins mined yet. Mine first to cash out.';
+        return;
+      }
+      const cashValue = state.minecoins * state.btcUsdRate;
+      state.bankBalance += cashValue;
+      state.minecoins = 0;
+      updateFinancialUI();
+      if (fb) fb.textContent = `Cashed out ${formatCurrency(cashValue)} at live rate $${state.btcUsdRate.toFixed(4)}/MC!`;
+    }
+
+    function setChromeView(viewId, addressBarUrl, titleText) {
+      [
+        'chrome-view-google',
+        'chrome-view-results-ai',
+        'chrome-view-portal',
+        'chrome-view-downloading',
+        'chrome-view-results-av',
+        'chrome-view-mccoffee',
+        'chrome-view-results-paydollar',
+        'chrome-view-paydollar',
+        'chrome-view-results-bmail',
+        'chrome-view-gmail'
+      ].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+
+      document.getElementById(viewId)?.classList.remove('hidden');
+      const addr = document.getElementById('chrome-address-bar');
+      const title = document.getElementById('chrome-title-text');
+      if (addr && addressBarUrl) addr.textContent = addressBarUrl;
+      if (title && titleText) title.textContent = `Boogle Phrome — ${titleText}`;
+      if (state.chromeHistory[state.chromeHistory.length - 1] !== viewId) {
+        state.chromeHistory.push(viewId);
+      }
+    }
+
+    function chromeGoBack() {
+      if (state.chromeHistory.length > 1) {
+        state.chromeHistory.pop();
+        const prev = state.chromeHistory[state.chromeHistory.length - 1];
+        if (prev === 'chrome-view-google') resetChromeToGoogle();
+        else if (prev === 'chrome-view-results-ai') setChromeView('chrome-view-results-ai', 'https://www.boogle.com/search?q=Free+Smart+AI+software+donwnload', 'Boogle Search');
+        else if (prev === 'chrome-view-portal') setChromeView('chrome-view-portal', 'http://www.smart-ai-official-installer.example.com/free-download', 'Smart AI v4.2 Download Portal');
+        else if (prev === 'chrome-view-results-av') setChromeView('chrome-view-results-av', 'https://www.boogle.com/search?q=Antivirus+free+download', 'Boogle Search');
+        else if (prev === 'chrome-view-mccoffee') openMcCoffeeSite();
+        else if (prev === 'chrome-view-results-paydollar') setChromeView('chrome-view-results-paydollar', 'https://www.boogle.com/search?q=PayDollar+Costumer+Service', 'Boogle Search');
+        else if (prev === 'chrome-view-paydollar') openPayDollarSite();
+        else if (prev === 'chrome-view-results-bmail') setChromeView('chrome-view-results-bmail', 'https://www.boogle.com/search?q=Bmail', 'Boogle Search');
+        else if (prev === 'chrome-view-gmail') openBmailApp();
+      } else {
+        resetChromeToGoogle();
+      }
+    }
+
+    function resetChromeToGoogle() {
+      state.googleFirstChar = null;
+      state.googleTargetPhrase = '';
+      state.googleTypedIndex = 0;
+      const input = document.getElementById('google-search-input');
+      if (input) input.value = '';
+      state.chromeHistory = ['chrome-view-google'];
+      setChromeView('chrome-view-google', 'https://www.boogle.com/', 'Boogle');
+    }
+
+    function determinePhraseFromFirstKey(key) {
+      const k = key.toLowerCase();
+      if (state.isSafeMode) {
+        if (k === 'p') return 'PayDollar Costumer Service';
+        if (k === 'b' || k === 'g') return 'Bmail';
+      }
+      if (k === 'a') return 'Antivirus free download';
+      return 'Free Smart AI software donwnload';
+    }
+
+    function setupForcedGoogleSearch() {
+      const input = document.getElementById('google-search-input');
+      const form = document.getElementById('google-search-form');
+      if (!input || !form) return;
+
+      input.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (['Shift', 'Control', 'Alt', 'Meta', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Tab', 'Escape'].includes(e.key)) {
+          return;
+        }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          submitGoogleSearch();
+          return;
+        }
+        if (e.key === 'Backspace') {
+          e.preventDefault();
+          if (state.googleTypedIndex > 0) {
+            state.googleTypedIndex -= 1;
+            input.value = state.googleTargetPhrase.slice(0, state.googleTypedIndex);
+            if (state.googleTypedIndex === 0) {
+              state.googleFirstChar = null;
+              state.googleTargetPhrase = '';
+            }
+          }
+          return;
+        }
+        if (e.key.length === 1) {
+          e.preventDefault();
+          if (!state.googleFirstChar) {
+            state.googleFirstChar = e.key.toLowerCase();
+            state.googleTargetPhrase = determinePhraseFromFirstKey(e.key);
+            state.googleTypedIndex = 0;
+          }
+          if (state.googleTypedIndex < state.googleTargetPhrase.length) {
+            state.googleTypedIndex += 1;
+            input.value = state.googleTargetPhrase.slice(0, state.googleTypedIndex);
+          }
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitGoogleSearch();
+      });
+    }
+
+    function submitGoogleSearch() {
+      const input = document.getElementById('google-search-input');
+      if (!input) return;
+      if (!input.value.trim()) {
+        state.googleFirstChar = 'f';
+        state.googleTargetPhrase = 'Free Smart AI software donwnload';
+        state.googleTypedIndex = state.googleTargetPhrase.length;
+        input.value = state.googleTargetPhrase;
+      }
+
+      if (state.isSafeMode && state.googleFirstChar === 'p') {
+        setChromeView('chrome-view-results-paydollar', 'https://www.boogle.com/search?q=PayDollar+Costumer+Service', 'PayDollar Costumer Service - Boogle Search');
+      } else if (state.isSafeMode && (state.googleFirstChar === 'b' || state.googleFirstChar === 'g')) {
+        setChromeView('chrome-view-results-bmail', 'https://www.boogle.com/search?q=Bmail', 'Bmail - Boogle Search');
+      } else if (state.googleFirstChar === 'a') {
+        setChromeView('chrome-view-results-av', 'https://www.boogle.com/search?q=Antivirus+free+download', 'Antivirus free download - Boogle Search');
+      } else {
+        setChromeView('chrome-view-results-ai', 'https://www.boogle.com/search?q=Free+Smart+AI+software+donwnload', 'Free Smart AI software donwnload - Boogle Search');
+      }
+    }
+
+    function openPayDollarSite() {
+      syncPayDollarEmailDisplay();
+      setChromeView('chrome-view-paydollar', 'https://www.paydollar.com/help/costumer-service', 'PayDollar Costumer Service Help');
+    }
+
+    function openBmailApp() {
+      setChromeView('chrome-view-gmail', 'https://mail.boogle.com/bmail/u/0/#inbox', 'Bmail - Username@bmail.com');
+    }
+
+    const DOWNLOAD_BUTTON_CONFIGS = [
+      {
+        title: 'Download Smart AI v4.2',
+        sub: 'Direct Mirror #1 (64-bit .exe)',
+        badge: 'Mirror 1',
+        styleClass: 'rounded-xl border-2 border-blue-600 bg-gradient-to-b from-blue-500 to-blue-700 text-white shadow-md hover:from-blue-400 hover:to-blue-600',
+        subClass: 'text-blue-100',
+        badgeClass: 'bg-white/20 text-white',
+        iconBg: 'bg-white text-blue-700',
+        icon: 'fa-download'
+      },
+      {
+        title: 'Fast Server Download',
+        sub: 'High-Speed CDN Package',
+        badge: 'CDN Fast',
+        styleClass: 'rounded-full border border-emerald-600 bg-emerald-600 text-white shadow hover:bg-emerald-500',
+        subClass: 'text-emerald-100',
+        badgeClass: 'bg-emerald-950/40 text-emerald-100',
+        iconBg: 'bg-emerald-800 text-emerald-200',
+        icon: 'fa-bolt'
+      },
+      {
+        title: 'One-Click Installer',
+        sub: 'Recommended Quick Setup',
+        badge: 'Quick',
+        styleClass: 'rounded-md border-2 border-dashed border-amber-500 bg-amber-50 text-slate-900 hover:bg-amber-100',
+        subClass: 'text-amber-800',
+        badgeClass: 'bg-amber-400 text-slate-950',
+        iconBg: 'bg-amber-500 text-white',
+        icon: 'fa-wand-magic-sparkles'
+      },
+      {
+        title: 'Offline Full Setup',
+        sub: 'Standalone Installer',
+        badge: 'Offline',
+        styleClass: 'rounded-lg border border-slate-400 bg-gradient-to-b from-slate-100 to-slate-200 text-slate-900 shadow-inner hover:from-white hover:to-slate-100',
+        subClass: 'text-slate-600',
+        badgeClass: 'bg-slate-700 text-white',
+        iconBg: 'bg-slate-700 text-white',
+        icon: 'fa-box-archive'
+      },
+      {
+        title: 'Cloud AI Booster',
+        sub: 'Smart AI Express Pack',
+        badge: 'Express',
+        styleClass: 'rounded-2xl border border-indigo-400 bg-indigo-950 text-white shadow-md hover:bg-indigo-900',
+        subClass: 'text-indigo-200',
+        badgeClass: 'bg-indigo-500/30 text-indigo-200 border border-indigo-400/40',
+        iconBg: 'bg-indigo-500 text-white',
+        icon: 'fa-cloud-arrow-down'
+      },
+      {
+        title: 'Portable Smart AI',
+        sub: 'No-Install Edition',
+        badge: 'Portable',
+        styleClass: 'rounded-sm border-l-4 border-l-cyan-500 border border-slate-300 bg-white text-slate-900 hover:bg-cyan-50/50',
+        subClass: 'text-slate-500',
+        badgeClass: 'bg-cyan-100 text-cyan-800',
+        iconBg: 'bg-cyan-600 text-white',
+        icon: 'fa-briefcase'
+      },
+      {
+        title: 'Pro Trial Unlock',
+        sub: 'Free Smart AI Suite',
+        badge: 'Suite',
+        styleClass: 'rounded-xl border border-fuchsia-400 bg-gradient-to-r from-fuchsia-600 to-purple-700 text-white shadow hover:brightness-110',
+        subClass: 'text-fuchsia-100',
+        badgeClass: 'bg-black/25 text-white',
+        iconBg: 'bg-white/20 text-white',
+        icon: 'fa-crown'
+      },
+      {
+        title: 'Mirror Server EU/US',
+        sub: 'Alternative Download Node',
+        badge: 'Node 08',
+        styleClass: 'rounded-lg border border-teal-500 bg-teal-50 text-teal-950 hover:bg-teal-100',
+        subClass: 'text-teal-700',
+        badgeClass: 'bg-teal-600 text-white',
+        iconBg: 'bg-teal-600 text-white',
+        icon: 'fa-server'
+      },
+      {
+        title: 'Direct EXE Link',
+        sub: 'Smart_AI_Setup_Windy7.exe',
+        badge: 'Direct',
+        styleClass: 'rounded-none border-2 border-slate-900 bg-lime-300 text-slate-950 font-mono hover:bg-lime-200',
+        subClass: 'text-slate-800',
+        badgeClass: 'bg-slate-900 text-lime-300',
+        iconBg: 'bg-slate-900 text-lime-300',
+        icon: 'fa-file-code'
+      },
+      {
+        title: 'Official Smart AI Download',
+        sub: 'Verified v4.2 Build',
+        badge: 'Official',
+        styleClass: 'rounded-xl border-2 border-sky-400 bg-slate-900 text-white shadow-lg hover:bg-slate-800',
+        subClass: 'text-sky-200',
+        badgeClass: 'bg-sky-500 text-slate-950 font-bold',
+        iconBg: 'bg-sky-400 text-slate-950',
+        icon: 'fa-circle-check'
+      }
+    ];
+
+    const RANDOM_PORTAL_ADS = [
+      {
+        banner: 'Flash Deal: Get 30% Off Cloud Storage Nodes Today!',
+        side1Title: 'SpeedUp Windy 7 Optimizer',
+        side1Body: 'One-click cleanup utility for temporary cache files.',
+        side2Title: 'Retro Desktop Themes',
+        side2Body: 'Classic visual styles and cursor packs.'
+      },
+      {
+        banner: 'Sponsored Partner: Free Developer Sandbox Trial Available',
+        side1Title: 'CodePad Light Editor',
+        side1Body: 'Lightweight text & script editor for quick notes.',
+        side2Title: 'Audio Mixer Pro Free',
+        side2Body: 'Simple sound equalizer for Windy Media Player.'
+      },
+      {
+        banner: 'Ad Notice: Upgrade Your Local Backup Drive Capacity',
+        side1Title: 'VaultSync Mini Backup',
+        side1Body: 'Schedule local folder copies on your PC.',
+        side2Title: 'Pixel Icon Pack v2',
+        side2Body: 'Crisp desktop icons for custom shortcuts.'
+      }
+    ];
+
+    function randomizePortalAds() {
+      const ad = RANDOM_PORTAL_ADS[Math.floor(Math.random() * RANDOM_PORTAL_ADS.length)];
+      const bannerEl = document.getElementById('portal-ad-headline');
+      const s1t = document.getElementById('portal-side-title-1');
+      const s1b = document.getElementById('portal-side-body-1');
+      const s2t = document.getElementById('portal-side-title-2');
+      const s2b = document.getElementById('portal-side-body-2');
+      if (bannerEl) bannerEl.textContent = ad.banner;
+      if (s1t) s1t.textContent = ad.side1Title;
+      if (s1b) s1b.textContent = ad.side1Body;
+      if (s2t) s2t.textContent = ad.side2Title;
+      if (s2b) s2b.textContent = ad.side2Body;
+    }
+
+    function renderDownloadButtons() {
+      const grid = document.getElementById('download-buttons-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const shuffled = [...DOWNLOAD_BUTTON_CONFIGS].sort(() => Math.random() - 0.5);
+
+      shuffled.forEach((cfg, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `flex items-center justify-between gap-3 p-3.5 text-left transition cursor-pointer ${cfg.styleClass}`;
+        btn.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-lg ${cfg.iconBg} flex items-center justify-center shrink-0">
+              <i class="fa-solid ${cfg.icon} text-sm"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-bold truncate">${cfg.title}</div>
+              <div class="text-[11px] truncate ${cfg.subClass}">${cfg.sub}</div>
+            </div>
+          </div>
+          <span class="text-[10px] font-semibold px-2 py-0.5 rounded shrink-0 ${cfg.badgeClass}">${cfg.badge}</span>
+        `;
+        btn.addEventListener('click', () => handleDownloadButtonClick(idx));
+        grid.appendChild(btn);
+      });
+    }
+
+    function openSmartAIDownloadPortal() {
+      state.realDownloadButtonIndex = Math.floor(Math.random() * 10);
+      randomizePortalAds();
+      renderDownloadButtons();
+      setChromeView('chrome-view-portal', 'http://www.smart-ai-official-installer.example.com/free-download', 'Smart AI v4.2 Download Portal');
+    }
+
+    function handleDownloadButtonClick(index) {
+      if (index === state.realDownloadButtonIndex) {
+        startTwentySecondSmartAIDownload();
+      } else {
+        unlockAchievement('oops_wrong_download');
+        const trapIndex = index > state.realDownloadButtonIndex ? index - 1 : index;
+        const scam = UNIQUE_SCAM_UIS[trapIndex % UNIQUE_SCAM_UIS.length];
+        showBankTrapModal(scam);
+      }
+    }
+
+    function showBankTrapModal(scam) {
+      const modal = document.getElementById('bank-trap-modal');
+      const card = document.getElementById('bank-trap-card');
+      if (!modal || !card) return;
+      card.innerHTML = `
+        <div class="bg-gradient-to-r ${scam.headerBg} text-white px-5 py-4 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <i class="fa-solid fa-building-columns text-lg"></i>
+            <span class="font-bold text-sm">${scam.bankName}</span>
+          </div>
+          <span class="text-[10px] uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded">Permission Request</span>
+        </div>
+        <div class="p-5 space-y-4">
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${scam.note}</p>
+          <div class="rounded-lg bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900">
+            Current Bank Balance: <strong class="font-mono">${formatCurrency(state.bankBalance)}</strong>
+          </div>
+          <div class="flex items-center justify-end gap-2.5 pt-2">
+            <button type="button" onclick="denyBankTrapPermission()" class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold cursor-pointer">
+              Deny
+            </button>
+            <button type="button" onclick="allowBankTrapPermission()" class="px-4 py-2 rounded-lg ${scam.accent} text-white text-xs font-bold shadow cursor-pointer">
+              Allow Permission
+            </button>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function denyBankTrapPermission() {
+      document.getElementById('bank-trap-modal')?.classList.add('hidden');
+    }
+
+    function allowBankTrapPermission() {
+      document.getElementById('bank-trap-modal')?.classList.add('hidden');
+      state.bankBalance = 0;
+      updateFinancialUI();
+    }
+
+    function startTwentySecondSmartAIDownload() {
+      clearInterval(aiDownloadInterval);
+      setChromeView('chrome-view-downloading', 'http://www.smart-ai-official-installer.example.com/Smart_AI.exe', 'Downloading Smart AI.exe...');
+
+      const bar = document.getElementById('ai-download-bar');
+      const pct = document.getElementById('ai-download-percent');
+      const status = document.getElementById('ai-download-status');
+      const root = document.getElementById('desktop-root');
+
+      let elapsed = 0;
+      if (bar) bar.style.width = '0%';
+      if (pct) pct.textContent = '0%';
+
+      aiDownloadInterval = setInterval(() => {
+        elapsed += 1;
+        const progress = Math.min(100, Math.round((elapsed / AI_DOWNLOAD_SECONDS) * 100));
+        if (bar) bar.style.width = `${progress}%`;
+        if (pct) pct.textContent = `${progress}%`;
+        if (status) status.textContent = `Downloading payload... (${elapsed}s / ${AI_DOWNLOAD_SECONDS}s)`;
+
+        if (root && elapsed >= 5 && !state.mccoffeeInstalled) {
+          root.classList.add('virus-glitch-active');
+          root.style.filter = `hue-rotate(${elapsed * 12}deg) contrast(${1 + elapsed * 0.02})`;
+        }
+
+        if (elapsed >= AI_DOWNLOAD_SECONDS) {
+          clearInterval(aiDownloadInterval);
+          if (root) {
+            root.classList.remove('virus-glitch-active');
+            root.style.filter = '';
+          }
+          onSmartAIDownloadCompleted();
+        }
+      }, 1000);
+    }
+
+    function onSmartAIDownloadCompleted() {
+      if (state.mccoffeeInstalled) {
+        unlockAchievement('protected_my_pc');
+        const toast = document.getElementById('mccoffee-toast');
+        const text = document.getElementById('mccoffee-toast-text');
+        const actions = document.getElementById('mccoffee-delete-actions');
+        if (toast && text && actions) {
+          text.innerHTML = `McCoffee has protected your PC and quarantined <strong>'Smart AI.exe'</strong>. Do you want to delete 'Smart AI.exe'?`;
+          actions.classList.remove('hidden');
+          toast.classList.remove('hidden');
+        }
+        setChromeView('chrome-view-mccoffee', 'https://secure.mccoffee-antivirus.example.com/free-edition', 'McCoffee Antivirus Protected PC');
+        return;
+      }
+
+      document.getElementById('uac-modal')?.classList.remove('hidden');
+    }
+
+    function resolveMcCoffeeDelete(shouldDelete) {
+      const text = document.getElementById('mccoffee-toast-text');
+      const actions = document.getElementById('mccoffee-delete-actions');
+      if (actions) actions.classList.add('hidden');
+      if (text) {
+        text.innerHTML = shouldDelete
+          ? `<strong>'Smart AI.exe'</strong> has been permanently deleted. Your PC and bank balance remain safe!`
+          : `<strong>'Smart AI.exe'</strong> remains safely in McCoffee Quarantine. Your PC and bank balance remain safe!`;
+      }
+      setTimeout(() => {
+        document.getElementById('mccoffee-toast')?.classList.add('hidden');
+      }, 4500);
+    }
+
+    function handleUACDecision(allowed) {
+      document.getElementById('uac-modal')?.classList.add('hidden');
+      if (!allowed) return;
+
+      state.defenderDisabled = true;
+      state.smartAIVirusPresent = true;
+      state.bankBalance = DEBT_BANK;
+      unlockAchievement('got_a_virus_in_debt');
+      updateFinancialUI();
+      updateDesktopModeBadge();
+      document.getElementById('defender-disabled-modal')?.classList.remove('hidden');
+    }
+
+    function triggerBlueScreenOfDeath() {
+      document.getElementById('defender-disabled-modal')?.classList.add('hidden');
+      stopAllBackgroundProcesses();
+      ['chrome', 'minecoins', 'settings', 'explorer', 'donate'].forEach(app => closeApp(app));
+      const bsod = document.getElementById('bsod-screen');
+      const progText = document.getElementById('bsod-progress-text');
+      if (!bsod || !progText) return;
+
+      closeStartMenu();
+      bsod.classList.remove('hidden');
+      syncTaskbarVisibility();
+      clearInterval(bsodInterval);
+
+      let sec = 0;
+      progText.textContent = `Collecting crash dump & preparing Safe Mode recovery: 0% (Elapsed: 0s / ${BSOD_DURATION_SECONDS}s)`;
+
+      bsodInterval = setInterval(() => {
+        sec += 1;
+        const pct = Math.min(100, Math.round((sec / BSOD_DURATION_SECONDS) * 100));
+        progText.textContent = `Collecting crash dump & preparing Safe Mode recovery: ${pct}% (Elapsed: ${sec}s / ${BSOD_DURATION_SECONDS}s)`;
+        if (sec >= BSOD_DURATION_SECONDS) {
+          completeBSODToSafeMode();
+        }
+      }, 1000);
+    }
+
+    function completeBSODToSafeMode() {
+      clearInterval(bsodInterval);
+      document.getElementById('bsod-screen')?.classList.add('hidden');
+      syncTaskbarVisibility();
+
+      state.isSafeMode = true;
+      state.payDollarEmail = generateRandomPayDollarEmail();
+      state.twoFACode = generateRandom2FACode();
+      updateFinancialUI();
+      updateDesktopModeBadge();
+      startLiveMarketTicker();
+      resetChromeToGoogle();
+      openApp('chrome');
+    }
+
+    function openMcCoffeeSite() {
+      setChromeView('chrome-view-mccoffee', 'https://secure.mccoffee-antivirus.example.com/free-edition', 'McCoffee Antivirus Free Version');
+    }
+
+    function startMcCoffeeDownload() {
+      clearInterval(mccoffeeDownloadInterval);
+      const box = document.getElementById('mccoffee-progress-box');
+      const bar = document.getElementById('mccoffee-progress-bar');
+      const pct = document.getElementById('mccoffee-progress-pct');
+      const lbl = document.getElementById('mccoffee-progress-label');
+      const installBox = document.getElementById('mccoffee-install-box');
+
+      if (box) box.classList.remove('hidden');
+      if (installBox) installBox.classList.add('hidden');
+      if (bar) bar.style.width = '0%';
+      if (pct) pct.textContent = '0%';
+
+      let elapsed = 0;
+      mccoffeeDownloadInterval = setInterval(() => {
+        elapsed += 1;
+        const progress = Math.min(100, Math.round((elapsed / MCCOFFEE_DOWNLOAD_SECONDS) * 100));
+        if (bar) bar.style.width = `${progress}%`;
+        if (pct) pct.textContent = `${progress}%`;
+        if (lbl) lbl.textContent = `Downloading McCoffeeSetup.exe... (${elapsed}s / ${MCCOFFEE_DOWNLOAD_SECONDS}s)`;
+
+        if (elapsed >= MCCOFFEE_DOWNLOAD_SECONDS) {
+          clearInterval(mccoffeeDownloadInterval);
+          if (lbl) lbl.textContent = 'Download complete! Ready to install.';
+          if (installBox) installBox.classList.remove('hidden');
+        }
+      }, 1000);
+    }
+
+    function installMcCoffeeAntivirus() {
+      state.mccoffeeInstalled = true;
+      state.usedThirdPartyAntivirusInCycle = true;
+      state.defenderDisabled = false;
+      state.smartAIVirusPresent = false;
+      document.getElementById('desktop-root')?.classList.remove('virus-glitch-active');
+      document.getElementById('mccoffee-install-box')?.classList.add('hidden');
+      const badge = document.getElementById('mccoffee-status-badge');
+      if (badge) {
+        badge.textContent = 'Active & Protecting';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500 text-white';
+      }
+      updateDesktopModeBadge();
+    }
+
+    function syncPayDollarEmailDisplay() {
+      const el = document.getElementById('paydollar-support-email');
+      const btnLbl = document.getElementById('paydollar-copy-label');
+      if (el) el.textContent = state.payDollarEmail;
+      if (btnLbl) btnLbl.textContent = 'Copy Address';
+    }
+
+    function copyPayDollarEmail() {
+      const temp = document.createElement('textarea');
+      temp.value = state.payDollarEmail;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        // Fallback ignored in sandboxed iframes
+      }
+      document.body.removeChild(temp);
+
+      const toInp = document.getElementById('gmail-to-input');
+      if (toInp) toInp.value = state.payDollarEmail;
+
+      const btnLbl = document.getElementById('paydollar-copy-label');
+      if (btnLbl) btnLbl.textContent = 'Copied!';
+    }
+
+    function switchGmailTab(tab) {
+      const composePanel = document.getElementById('gmail-compose-panel');
+      const threadBox = document.getElementById('gmail-2fa-box');
+      if (tab === 'compose' && composePanel) composePanel.classList.remove('hidden');
+      else if (tab === 'sent' && state.gmailSentCount > 0 && threadBox) threadBox.classList.remove('hidden');
+    }
+
+    function openSentCostumerServiceThread() {
+      document.getElementById('gmail-2fa-box')?.classList.remove('hidden');
+    }
+
+    function setupGmailAutoType() {
+      const bodyArea = document.getElementById('gmail-body-input');
+      if (!bodyArea) return;
+      const reportTemplate =
+        'Hello PayDollar Costumer Service, my account was hacked and my bank balance was drained after a Smart AI download. Please help me verify 2FA and restore my funds.';
+
+      bodyArea.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (['Shift', 'Control', 'Alt', 'Meta', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Tab'].includes(e.key)) {
+          return;
+        }
+        if (e.key.length === 1 || e.key === 'Backspace') {
+          e.preventDefault();
+          bodyArea.value = reportTemplate;
+        }
+      });
+    }
+
+    function sendRecoveryGmail() {
+      const toVal = (document.getElementById('gmail-to-input')?.value || '').trim();
+      const subjVal = (document.getElementById('gmail-subject-input')?.value || '').trim();
+      const bodyArea = document.getElementById('gmail-body-input');
+      const note = document.getElementById('gmail-status-note');
+
+      if (!toVal || subjVal.toLowerCase() !== 'got hacked') {
+        if (note) {
+          note.textContent = 'Enter To address and Subject: Got Hacked';
+          note.className = 'text-[11px] text-rose-600 font-semibold';
+        }
+        return;
+      }
+
+      if (bodyArea && !bodyArea.value.trim()) {
+        bodyArea.value =
+          'Hello PayDollar Costumer Service, my account was hacked and my bank balance was drained after a Smart AI download. Please help me verify 2FA and restore my funds.';
+      }
+
+      state.gmailSentCount += 1;
+      const sentBadge = document.getElementById('gmail-sent-badge');
+      const sentRow = document.getElementById('gmail-sent-cs-row');
+      const sentRowPreview = document.getElementById('gmail-sent-row-preview');
+      const threadMeta = document.getElementById('gmail-thread-meta');
+      if (sentBadge) sentBadge.textContent = String(state.gmailSentCount);
+      if (sentRow) sentRow.classList.remove('hidden');
+      if (sentRowPreview) sentRowPreview.textContent = `Got Hacked — Sent to ${toVal}`;
+      if (threadMeta) threadMeta.textContent = `From: Username@bmail.com • To: ${toVal}`;
+
+      const box = document.getElementById('gmail-2fa-box');
+      const waitBanner = document.getElementById('gmail-waiting-banner');
+      const cdText = document.getElementById('gmail-countdown-text');
+      const challenge = document.getElementById('gmail-2fa-challenge');
+      const expectedCodeEl = document.getElementById('expected-2fa-code');
+
+      state.twoFACode = generateRandom2FACode();
+      if (expectedCodeEl) expectedCodeEl.textContent = state.twoFACode;
+      if (box) box.classList.remove('hidden');
+      if (waitBanner) waitBanner.classList.remove('hidden');
+      if (challenge) challenge.classList.add('hidden');
+
+      clearInterval(gmailReplyInterval);
+      let left = 10;
+      if (cdText) cdText.textContent = `Waiting 10 seconds for PayDollar Costumer Service reply... (${left}s)`;
+
+      gmailReplyInterval = setInterval(() => {
+        left -= 1;
+        if (cdText) cdText.textContent = `Waiting 10 seconds for PayDollar Costumer Service reply... (${Math.max(0, left)}s)`;
+        if (left <= 0) {
+          clearInterval(gmailReplyInterval);
+          if (waitBanner) waitBanner.classList.add('hidden');
+          if (challenge) challenge.classList.remove('hidden');
+        }
+      }, 1000);
+    }
+
+    function verify2FARestoreBank() {
+      const inp = document.getElementById('user-2fa-input');
+      const fb = document.getElementById('twofa-feedback');
+      const entered = (inp?.value || '').trim();
+
+      if (entered === state.twoFACode) {
+        state.bankBalance = INITIAL_BANK;
+        if (state.isSafeMode && !state.usedThirdPartyAntivirusInCycle && !state.defenderDisabled && !state.smartAIVirusPresent) {
+          unlockAchievement('survival_instincts');
+        }
+        updateFinancialUI();
+        if (fb) {
+          fb.textContent = '2FA verified! Your bank account has been restored to $1,000.00.';
+          fb.className = 'text-xs font-bold text-emerald-700';
+        }
+      } else if (fb) {
+        fb.textContent = `Invalid 2FA code. Enter ${state.twoFACode} to restore your bank balance.`;
+        fb.className = 'text-xs font-semibold text-rose-600';
+      }
+    }
+
+    function syncSettingsUI() {
+      const badge = document.getElementById('settings-defender-badge');
+      const hint = document.getElementById('normal-restart-hint');
+      if (!badge || !hint) return;
+
+      if (!state.defenderDisabled && !state.smartAIVirusPresent) {
+        badge.textContent = state.isSafeMode ? 'Active & Virus Removed' : 'Protected';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-semibold';
+        hint.textContent = state.isSafeMode
+          ? 'MacroFlash Defender is active and Smart AI.exe is removed. Click Normal Restart to return to standard Windy 7.'
+          : 'You are in Normal Windy 7 mode. Aero customization is available anytime.';
+      } else {
+        badge.textContent = 'Disabled / Infected';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/40 font-semibold';
+        hint.textContent = 'Re-activate MacroFlash Defender to remove the virus first, then perform a Normal Restart.';
+      }
+    }
+
+    function reactivateDefenderAndRemoveVirus() {
+      state.defenderDisabled = false;
+      state.smartAIVirusPresent = false;
+      document.getElementById('desktop-root')?.classList.remove('virus-glitch-active');
+      if (state.isSafeMode && !state.usedThirdPartyAntivirusInCycle && state.bankBalance >= INITIAL_BANK) {
+        unlockAchievement('survival_instincts');
+      }
+      syncSettingsUI();
+      updateDesktopModeBadge();
+    }
+
+    function performNormalRestartFromSafeMode() {
+      if (!state.isSafeMode || state.defenderDisabled || state.smartAIVirusPresent) return;
+      if (!state.usedThirdPartyAntivirusInCycle && state.bankBalance >= INITIAL_BANK) {
+        unlockAchievement('survival_instincts');
+      }
+      closeApp('settings');
+      const overlay = document.getElementById('power-overlay');
+      const spinner = document.getElementById('power-spinner');
+      const msg = document.getElementById('power-message');
+      const btnOn = document.getElementById('btn-power-on');
+      if (overlay && spinner && msg && btnOn) {
+        btnOn.classList.add('hidden');
+        spinner.classList.remove('hidden');
+        msg.textContent = 'Performing Normal Restart back to Windy 7...';
+        overlay.classList.remove('hidden');
+      }
+      setTimeout(() => {
+        state.isSafeMode = false;
+        state.payDollarEmail = generateRandomPayDollarEmail();
+        state.twoFACode = generateRandom2FACode();
+        resetChromeToGoogle();
+        updateFinancialUI();
+        updateDesktopModeBadge();
+        if (overlay) overlay.classList.add('hidden');
+      }, 1500);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        updateClock();
+        setInterval(updateClock, 15000);
+        startLiveMarketTicker();
+        updateFinancialUI();
+        updateDesktopModeBadge();
+        syncTaskbarVisibility();
+        setupDraggableWindows();
+        setupForcedGoogleSearch();
+        setupGmailAutoType();
+        renderDownloadButtons();
+        renderExplorerContent();
+
+        window.addEventListener('resize', clampAllWindowsToViewport);
+
+        document.addEventListener('click', (e) => {
+          const menu = document.getElementById('start-menu');
+          const orb = document.getElementById('btn-start-orb');
+          if (menu && !menu.classList.contains('hidden')) {
+            if (!menu.contains(e.target) && (!orb || !orb.contains(e.target))) {
+              closeStartMenu();
+            }
+          }
+        });
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>

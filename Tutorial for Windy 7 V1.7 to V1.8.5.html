@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windy 7 Simulator — Multi-Version Interactive Guide (V1.7, V1.8, V1.8.5)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            aero: {
+              ocean: '#0ea5e9',
+              emerald: '#10b981',
+              violet: '#8b5cf6',
+              crimson: '#f43f5e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle glassmorphism and scrollbar styling */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #070d19;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(14, 165, 233, 0.14), transparent 36%),
+        radial-gradient(circle at 86% 12%, rgba(139, 92, 246, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.08), transparent 42%);
+      min-height: 100vh;
+    }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .glass-card {
+      background: rgba(17, 26, 46, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+      box-shadow: 0 10px 30px -12px rgba(2, 132, 199, 0.25);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.7);
+    }
+  </style>
+</head>
+<body class="text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Top Sticky Navigation & Version Switcher -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Brand & Title -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-700 flex items-center justify-center shadow-lg shadow-sky-500/20 border border-white/20 shrink-0">
+              <span class="font-mono font-bold text-white text-sm">W7</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+                  Windy 7 Simulator
+                </h1>
+                <span class="px-2 py-0.5 text-xs font-mono font-semibold rounded-full bg-sky-500/15 text-sky-300 border border-sky-400/30">
+                  Interactive Guide
+                </span>
+              </div>
+              <p class="text-xs text-slate-400 hidden sm:block">
+                Walkthroughs, trap mechanics &amp; version differences for V1.7, V1.8, and V1.8.5
+              </p>
+            </div>
+          </div>
+
+          <!-- Mobile Quick Reset Progress Button -->
+          <button
+            id="resetProgressMobile"
+            type="button"
+            onclick="resetCurrentProgress()"
+            class="lg:hidden px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
+            title="Reset checklist progress for active view"
+          >
+            Reset Steps
+          </button>
+        </div>
+
+        <!-- Version Switcher & Compare Tab -->
+        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 lg:pb-0" role="tablist" aria-label="Simulator Version Selector">
+          <button
+            id="tab-v1_7"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            onclick="setActiveView('v1_7')"
+            class="view-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap border"
+          >
+            <span>V1.7</span>
+            <span class="hidden md:inline text-[11px] font-normal opacity-80">Core + 10 Ach.</span>
+          </button>
+
+          <button
+            id="tab-v1_8"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            onclick="setActiveView('v1_8')"
+            class="view-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap border"
+          >
+            <span>V1.8</span>
+            <span class="hidden md:inline text-[11px] font-normal opacity-80">Bmail &amp; Search</span>
+          </button>
+
+          <button
+            id="tab-v1_8_5"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            onclick="setActiveView('v1_8_5')"
+            class="view-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap border"
+          >
+            <span>V1.8.5</span>
+            <span class="px-1.5 py-0.2 text-[10px] font-mono uppercase rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              Latest
+            </span>
+          </button>
+
+          <button
+            id="tab-compare"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            onclick="setActiveView('compare')"
+            class="view-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap border"
+          >
+            <svg class="w-4 h-4 text-violet-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
+            </svg>
+            <span>Compare Versions</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+    <!-- Toast / Feedback Banner (replaces alert()) -->
+    <div id="statusToast" class="hidden rounded-xl px-4 py-3 text-sm font-medium border flex items-center justify-between gap-3">
+      <span id="statusToastText"></span>
+      <button type="button" onclick="hideToast()" class="text-xs opacity-75 hover:opacity-100 px-2 py-0.5 rounded">
+        Dismiss
+      </button>
+    </div>
+
+    <!-- Dynamic App Body -->
+    <div id="appContent"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-6 border-t border-slate-800/70 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div>
+      Windy 7 Simulator Companion Guide • Covers <span class="font-mono text-slate-300">V1.7</span>, <span class="font-mono text-slate-300">V1.8</span>, and <span class="font-mono text-slate-300">V1.8.5</span> mechanics.
+    </div>
+    <div class="flex items-center gap-4">
+      <button type="button" onclick="setActiveView('compare')" class="hover:text-sky-300 transition">
+        Version Changelog
+      </button>
+      <button type="button" onclick="resetAllProgress()" class="hover:text-rose-300 transition">
+        Clear All Checklists
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Windy 7 Simulator Multi-Version Tutorial Data & State Controller
+     * Encapsulates walkthrough steps, mechanics cards, achievements, and version diffs
+     * across V1.7, V1.8, and V1.8.5.
+     */
+
+    const VERSION_DATA = {
+      v1_7: {
+        id: 'v1_7',
+        label: 'V1.7',
+        badge: 'Classic Release',
+        sourceFile: 'windy_7_simulator_game V1.7_2.html',
+        accent: 'sky',
+        summary:
+          'Establishes the core Windy 7 Aero desktop environment, Minecoins mining & USD bank economy ($1,000.00 start), Windy Donate, Boogle Phrome single-letter forced search shortcuts, the 10-button Smart AI v4.2 download trap, 60-second BSOD recovery via PayDollar Costumer Service + Bmail 2FA or McCoffee Antivirus, Computer file folders, and 10 achievements.',
+        highlights: [
+          'Aero Glass themes (Ocean, Emerald, Violet, Crimson), opacity slider & blur toggle',
+          'Minecoins Miner + USD Bank ($1,000.00 starting cash) + Windy Donate',
+          'Boogle Phrome 1-letter forced shortcuts & Smart AI v4.2 10-button trap',
+          '60s BSOD -> Safe Mode recovery (PayDollar + Bmail 2FA or McCoffee 3-step Wizard) + 10 Achievements'
+        ],
+        steps: [
+          {
+            id: 'v17-s1',
+            phase: 'Phase 1 • Desktop & Economy',
+            title: 'Customize Aero Glass & Build Funds with Minecoins / Windy Donate',
+            category: 'economy',
+            tags: ['desktop', 'aero', 'minecoins', 'usd', 'donate', 'themes'],
+            summary:
+              'Personalize your Windy 7 desktop theme and opacity/blur settings, then earn or manage money using Minecoins Miner and Windy Donate.',
+            details: [
+              'Switch Aero Glass themes between Ocean, Emerald, Violet, and Crimson, and adjust window opacity or toggle blur effects.',
+              'Open Minecoins Miner to watch live market fluctuations and mining rate output, then cash out mined coins into your USD bank balance (which starts at $1,000.00).',
+              'Use Windy Donate if you want to send custom or all-in money donations as part of experimentation or achievement runs.'
+            ],
+            tip: 'Keep an eye on your USD balance before clicking anything suspicious—the Smart AI trap deducts -$2,500.00 when triggered.'
+          },
+          {
+            id: 'v17-s2',
+            phase: 'Phase 2 • Boogle Phrome & Smart AI Trap',
+            title: 'Search via Boogle Phrome & Spot the 1 Real Button on Smart AI v4.2',
+            category: 'trap',
+            tags: ['boogle', 'search', 'smart ai', 'download', 'glitch', 'buttons'],
+            summary:
+              'Boogle Phrome uses forced-typing first-letter shortcuts. Smart AI v4.2 presents 10 buttons where 9 are fake bank-permission traps.',
+            details: [
+              'In Boogle Phrome, type the forced shortcut letter—such as F for AI software (Smart AI) or A for Antivirus (McCoffee).',
+              'On the Smart AI v4.2 download portal, 9 of the 10 buttons are fake bank-permission traps; only 1 button starts the real 20-second download.',
+              'If McCoffee Antivirus is not installed, visual glitches begin around the 5-second mark during the 20-second download.'
+            ],
+            warning: 'Avoid the 9 fake bank-permission trap buttons unless intentionally testing trap outcomes.'
+          },
+          {
+            id: 'v17-s3',
+            phase: 'Phase 3 • Infection & 60s BSOD',
+            title: 'Handle UAC, -$2,500.00 Debt, and the 60-Second BSOD',
+            category: 'trap',
+            tags: ['uac', 'macroflash', 'debt', 'bsod', '60 seconds', 'virus'],
+            summary:
+              'Approving the UAC prompt disables MacroFlash Defender, applies -$2,500.00 debt, and initiates a 60-second Blue Screen of Death countdown.',
+            details: [
+              'When Smart AI executes, a UAC prompt appears.',
+              'Proceeding disables MacroFlash Defender, hits your account with -$2,500.00 debt, and triggers the 60-second BSOD sequence.'
+            ],
+            warning: 'Once the 60-second BSOD completes, the system enters Safe Mode where standard desktop apps behave differently.'
+          },
+          {
+            id: 'v17-s4',
+            phase: 'Phase 4 • Safe Mode Recovery',
+            title: 'Recover via PayDollar + Bmail 2FA OR Install McCoffee Antivirus',
+            category: 'recovery',
+            tags: ['safe mode', 'paydollar', 'bmail', '2fa', 'mccoffee', 'wizard', 'macroflash'],
+            summary:
+              'In Safe Mode, use Boogle shortcuts (P for PayDollar Costumer Service, B/G for Bmail) to get a 6-digit 2FA code, or complete McCoffee’s 3-step Setup Wizard.',
+            details: [
+              'Path A (2FA Recovery): In Safe Mode Boogle Phrome, press P for PayDollar Costumer Service and B or G for Bmail. Follow the recovery flow to obtain and submit the 6-digit 2FA code.',
+              'Path B (Antivirus Route): Run McCoffee Antivirus and complete its 3-step Setup Wizard to clean the threat and restore protection.'
+            ],
+            tip: 'Check Computer files (Desktop, Downloads, Documents, Pictures, My PC) and Achievements.ach to track files and unlocked achievements.'
+          }
+        ],
+        mechanics: [
+          {
+            title: 'Aero Glass & Desktop UI',
+            category: 'economy',
+            description:
+              'Supports Ocean, Emerald, Violet, and Crimson themes along with an opacity slider and blur toggle for glass panels and windows.'
+          },
+          {
+            title: 'Minecoins Miner & USD Bank',
+            category: 'economy',
+            description:
+              'Features live market fluctuations and mining rate mechanics. Cash out mined Minecoins to add to your USD bank balance (starts at $1,000.00).'
+          },
+          {
+            title: 'Windy Donate',
+            category: 'economy',
+            description:
+              'Allows donating a custom amount or all of your available money directly through the Windy Donate utility.'
+          },
+          {
+            title: 'Boogle Phrome Forced Shortcuts',
+            category: 'trap',
+            description:
+              'Typing the first letter forces search queries: F for AI software, A for Antivirus; in Safe Mode, P for PayDollar Costumer Service and B/G for Bmail.'
+          },
+          {
+            title: 'Smart AI v4.2 (10-Button Portal)',
+            category: 'trap',
+            description:
+              '1 real button starts a 20-second download (visual glitches start at 5s without McCoffee); 9 buttons are fake bank-permission traps.'
+          },
+          {
+            title: 'Computer Files & Achievements.ach',
+            category: 'recovery',
+            description:
+              'Browse Desktop, Downloads, Documents, Pictures, and My PC in Computer, and inspect Achievements.ach (10 total achievements in V1.7).'
+          }
+        ],
+        achievementsNote: 'V1.7 includes 10 achievements viewable in Achievements.ach.'
+      },
+
+      v1_8: {
+        id: 'v1_8',
+        label: 'V1.8',
+        badge: 'Bmail & Search Update',
+        sourceFile: 'windy_7_simulator_game V1.8_3.html',
+        accent: 'indigo',
+        summary:
+          'Builds on all V1.7 mechanics with refined auto-typing behavior inside Bmail’s message box (pressing any key or Backspace fills the recovery report template) and updated Boogle Phrome search handling (P for PayDollar Costumer Service, B/G for Bmail).',
+        highlights: [
+          'Everything from V1.7 (Aero themes, Minecoins, Windy Donate, Smart AI 10-button trap, 60s BSOD, McCoffee 3-step wizard, Computer & 10 achievements)',
+          'Refined Bmail message box auto-typing: pressing any key or Backspace fills the recovery report template',
+          'Updated Boogle search handling with P for PayDollar Costumer Service and B/G for Bmail'
+        ],
+        steps: [
+          {
+            id: 'v18-s1',
+            phase: 'Phase 1 • V1.7 Foundation & Economy',
+            title: 'Configure Aero Glass & Manage Minecoins / USD / Windy Donate',
+            category: 'economy',
+            tags: ['v1.7', 'aero', 'minecoins', 'usd', 'donate'],
+            summary:
+              'All core V1.7 desktop customization, Minecoins mining market fluctuations, $1,000.00 starting USD bank, and Windy Donate features remain intact.',
+            details: [
+              'Choose Ocean, Emerald, Violet, or Crimson Aero Glass styling and adjust opacity or blur.',
+              'Mine Minecoins, cash out to USD (starting at $1,000.00), and use Windy Donate for custom or full-balance donations.'
+            ],
+            tip: 'All V1.7 workflows apply here—V1.8 focuses on smoother Safe Mode email/search interactions.'
+          },
+          {
+            id: 'v18-s2',
+            phase: 'Phase 2 • Triggering the Smart AI Sequence',
+            title: 'Use Boogle (F/A) & Smart AI v4.2 (1 Real Button vs. 9 Traps)',
+            category: 'trap',
+            tags: ['boogle', 'smart ai', 'uac', 'bsod', 'macroflash', 'debt'],
+            summary:
+              'Locate Smart AI via Boogle shortcut F, pick the 1 real download button out of 10 (glitches start at 5s over 20s without McCoffee), and handle UAC -> -$2,500.00 debt -> 60s BSOD.',
+            details: [
+              'Press F in Boogle Phrome to search for AI software and open Smart AI v4.2.',
+              'Avoid the 9 fake bank-permission trap buttons and click the 1 genuine download button.',
+              'Approve UAC to see MacroFlash Defender disabled, -$2,500.00 debt applied, and the 60-second BSOD begin.'
+            ],
+            warning: 'Without McCoffee installed, visual glitches start 5 seconds into the 20-second download.'
+          },
+          {
+            id: 'v18-s3',
+            phase: 'Phase 3 • V1.8 Safe Mode & Bmail Auto-Fill',
+            title: 'Use Updated Boogle (P, B/G) & Auto-Fill Bmail Recovery Report',
+            category: 'recovery',
+            tags: ['v1.8', 'bmail', 'backspace', 'any key', 'paydollar', '2fa', 'safe mode'],
+            summary:
+              'In V1.8, Boogle handles P for PayDollar Costumer Service and B/G for Bmail, while pressing any key or Backspace in Bmail’s message box auto-fills the recovery report template.',
+            details: [
+              'In Safe Mode Boogle Phrome, use P to search PayDollar Costumer Service and B or G to search Bmail.',
+              'Open Bmail and click into the message box: pressing any key or Backspace automatically populates the recovery report template rather than requiring manual typing from scratch.',
+              'Complete the PayDollar / Bmail recovery steps to obtain your 6-digit 2FA code—or use McCoffee Antivirus’s 3-step Setup Wizard.'
+            ],
+            tip: 'If typing feels instant or auto-completed in Bmail’s message box, that is V1.8’s refined key/Backspace template fill working as intended.'
+          },
+          {
+            id: 'v18-s4',
+            phase: 'Phase 4 • Files & Achievements Check',
+            title: 'Inspect Computer Folders & Achievements.ach',
+            category: 'recovery',
+            tags: ['computer', 'achievements.ach', 'desktop', 'downloads', 'my pc'],
+            summary:
+              'Check Desktop, Downloads, Documents, Pictures, and My PC inside Computer, and verify your progress in Achievements.ach.',
+            details: [
+              'Navigate Computer folders (Desktop, Downloads, Documents, Pictures, My PC) to inspect files and downloads.',
+              'Open Achievements.ach to review unlocked achievements.'
+            ]
+          }
+        ],
+        mechanics: [
+          {
+            title: 'Bmail Auto-Typing Report Template',
+            category: 'recovery',
+            description:
+              'Pressing any key or Backspace inside Bmail’s message box automatically fills in the recovery report template in V1.8.'
+          },
+          {
+            title: 'Updated Boogle Search Handling',
+            category: 'trap',
+            description:
+              'Boogle Phrome supports forced shortcuts including F (AI) and A (Antivirus), with P for PayDollar Costumer Service and B/G for Bmail.'
+          },
+          {
+            title: 'Carried-Over V1.7 Systems',
+            category: 'economy',
+            description:
+              'Includes Aero Glass themes & blur/opacity controls, Minecoins Miner + $1,000.00 USD bank, Windy Donate, Smart AI 10-button trap, 60s BSOD, McCoffee 3-step wizard, and Computer folders.'
+          }
+        ],
+        achievementsNote: 'V1.8 builds on the V1.7 achievement system with refined Bmail and Boogle interactions.'
+      },
+
+      v1_8_5: {
+        id: 'v1_8_5',
+        label: 'V1.8.5',
+        badge: 'Latest • 12th Achievement',
+        sourceFile: 'windy_7_simulator_game V1.8.5_4.html',
+        accent: 'emerald',
+        summary:
+          'Includes everything in V1.8 and introduces the 12th achievement ("There is no such thing as free money hack!") when reporting "Got Hacked" to PayDollar Costumer Service without actually being hacked by Smart AI, while enforcing that completing 2FA while Smart AI.exe is still active triggers "Oops! Wrong step! Try again!" and keeps the -$2,500.00 debt until MacroFlash Defender is re-activated.',
+        highlights: [
+          'New 12th Achievement: "There is no such thing as free money hack!" via false "Got Hacked" report to PayDollar without Smart AI infection',
+          'False "Got Hacked" report without being hacked returns an unhacked reply instead of a 2FA code',
+          'Submitting 2FA while Smart AI.exe is still active triggers "Oops! Wrong step! Try again!" and keeps -$2,500.00 debt until MacroFlash Defender is re-activated',
+          'Retains all V1.7 & V1.8 features including Bmail any-key/Backspace template fill and Boogle P / B / G shortcuts'
+        ],
+        steps: [
+          {
+            id: 'v185-s1',
+            phase: 'Phase 1 • New V1.8.5 Achievement (12th)',
+            title: 'Unlock "There is no such thing as free money hack!" (Unhacked False Report)',
+            category: 'achievement',
+            tags: ['12th achievement', 'free money hack', 'paydollar', 'got hacked', 'unhacked', 'v1.8.5'],
+            summary:
+              'Send a "Got Hacked" report to PayDollar Costumer Service before/without actually being hacked by the Smart AI virus to receive an unhacked reply and unlock the 12th achievement.',
+            details: [
+              'Before infecting your system with Smart AI (or while not hacked by Smart AI), open PayDollar Costumer Service.',
+              'Send a "Got Hacked" report without actually having been hacked by the Smart AI virus.',
+              'PayDollar returns an unhacked reply rather than a 2FA code, unlocking the 12th achievement: "There is no such thing as free money hack!".'
+            ],
+            tip: 'Do this before triggering the Smart AI infection if you want to test the unhacked PayDollar response cleanly.'
+          },
+          {
+            id: 'v185-s2',
+            phase: 'Phase 2 • Standard Infection & Trap Setup',
+            title: 'Navigate Boogle, Smart AI v4.2 (1 of 10), UAC, Debt & 60s BSOD',
+            category: 'trap',
+            tags: ['boogle', 'smart ai', '10 buttons', 'uac', 'debt', '-2500', 'bsod', 'mccoffee'],
+            summary:
+              'Use Boogle shortcuts (F for AI, A for Antivirus), pick the 1 real Smart AI v4.2 button out of 10 (glitches start at 5s over 20s if McCoffee isn’t installed), and face UAC, -$2,500.00 debt, and the 60-second BSOD.',
+            details: [
+              'Use Boogle Phrome forced-letter shortcuts (F for AI software, A for Antivirus; P for PayDollar Costumer Service, B/G for Bmail).',
+              'On Smart AI v4.2, choose the 1 real download button rather than the 9 fake bank-permission trap buttons.',
+              'After UAC disables MacroFlash Defender and applies -$2,500.00 debt, ride out the 60-second BSOD into Safe Mode.'
+            ],
+            warning: 'Remember: 9 of the 10 buttons on Smart AI v4.2 are fake bank-permission traps.'
+          },
+          {
+            id: 'v185-s3',
+            phase: 'Phase 3 • Crucial V1.8.5 Order Rule',
+            title: 'Avoid "Oops! Wrong step! Try again!" — Watch Smart AI.exe & MacroFlash Defender',
+            category: 'recovery',
+            tags: ['2fa', 'smart ai.exe', 'oops wrong step', 'macroflash defender', '-2500', 'v1.8.5'],
+            summary:
+              'Completing 2FA while Smart AI.exe is still active triggers "Oops! Wrong step! Try again!" and keeps your -$2,500.00 debt until MacroFlash Defender is re-activated.',
+            details: [
+              'In V1.8.5, if you attempt to complete 2FA while Smart AI.exe is still active, the game rejects the order with "Oops! Wrong step! Try again!".',
+              'Your -$2,500.00 debt remains in place until MacroFlash Defender is re-activated (and threat/2FA steps are handled in the proper order).',
+              'In Bmail’s message box, pressing any key or Backspace still auto-fills the recovery report template just like in V1.8.'
+            ],
+            warning: 'Do not expect 2FA alone to clear -$2,500.00 debt while Smart AI.exe is active or before MacroFlash Defender is re-activated.'
+          },
+          {
+            id: 'v185-s4',
+            phase: 'Phase 4 • Desktop Economy & Completion',
+            title: 'Use Minecoins, Windy Donate, Computer & Achievements.ach',
+            category: 'economy',
+            tags: ['minecoins', 'usd', 'windy donate', 'computer', 'achievements.ach', 'aero'],
+            summary:
+              'Manage Aero Glass themes, Minecoins market fluctuations & cashouts ($1,000.00 starting USD), Windy Donate, Computer folders, and Achievements.ach.',
+            details: [
+              'Use Minecoins Miner and Windy Donate to manage funds alongside your USD balance.',
+              'Browse Computer (Desktop, Downloads, Documents, Pictures, My PC) and open Achievements.ach to confirm all unlocked achievements including the 12th achievement.'
+            ]
+          }
+        ],
+        mechanics: [
+          {
+            title: '12th Achievement: "There is no such thing as free money hack!"',
+            category: 'achievement',
+            description:
+              'Triggered by sending a "Got Hacked" report to PayDollar Costumer Service when not actually hacked by Smart AI—returns an unhacked reply instead of a 2FA code.'
+          },
+          {
+            title: '2FA & Smart AI.exe Order Enforcement',
+            category: 'recovery',
+            description:
+              'Completing 2FA while Smart AI.exe is still active triggers "Oops! Wrong step! Try again!" and keeps the -$2,500.00 debt until MacroFlash Defender is re-activated.'
+          },
+          {
+            title: 'V1.8 Bmail & Boogle Shortcuts Included',
+            category: 'trap',
+            description:
+              'Preserves Bmail any-key/Backspace template auto-fill plus Boogle forced search shortcuts (F, A, P, B/G) and McCoffee’s 3-step Setup Wizard.'
+          }
+        ],
+        achievementsNote: 'V1.8.5 adds the 12th achievement ("There is no such thing as free money hack!") to Achievements.ach.'
+      }
+    };
+
+    const COMPARISON_ROWS = [
+      {
+        feature: 'Aero Glass Desktop & Themes',
+        v1_7: 'Ocean, Emerald, Violet, Crimson + opacity slider & blur toggle',
+        v1_8: 'Same as V1.7',
+        v1_8_5: 'Same as V1.7 & V1.8'
+      },
+      {
+        feature: 'Minecoins, USD Bank & Windy Donate',
+        v1_7: 'Live market & mining rate, cash out to USD ($1,000.00 start), custom/all Windy Donate',
+        v1_8: 'Same as V1.7',
+        v1_8_5: 'Same as V1.7 & V1.8'
+      },
+      {
+        feature: 'Boogle Phrome Search Shortcuts',
+        v1_7: 'First-letter forced search (F = AI, A = Antivirus; Safe Mode: P = PayDollar Costumer Service, B/G = Bmail)',
+        v1_8: 'Updated Boogle search handling (P = PayDollar Costumer Service, B/G = Bmail, plus F/A)',
+        v1_8_5: 'Same Boogle search handling as V1.8'
+      },
+      {
+        feature: 'Bmail Message Box Input',
+        v1_7: 'Standard Safe Mode Bmail recovery workflow + 6-digit 2FA',
+        v1_8: 'Refined auto-typing: pressing any key or Backspace fills the recovery report template',
+        v1_8_5: 'Retains V1.8 any-key / Backspace template auto-fill'
+      },
+      {
+        feature: 'Smart AI v4.2 & 60s BSOD',
+        v1_7: '10 buttons (1 real 20s download with glitches at 5s without McCoffee; 9 fake bank traps) -> UAC -> -$2,500.00 debt -> 60s BSOD',
+        v1_8: 'Same 10-button trap, 20s download (5s glitch without McCoffee), UAC, -$2,500.00 debt & 60s BSOD',
+        v1_8_5: 'Same trap & 60s BSOD, plus stricter 2FA vs. Smart AI.exe & MacroFlash Defender order enforcement'
+      },
+      {
+        feature: '2FA & Debt Recovery Rules',
+        v1_7: '6-digit 2FA via PayDollar + Bmail or 3-step McCoffee Antivirus Setup Wizard',
+        v1_8: 'Same recovery paths with refined Bmail auto-fill',
+        v1_8_5: 'Completing 2FA while Smart AI.exe is active triggers "Oops! Wrong step! Try again!" and keeps -$2,500.00 debt until MacroFlash Defender is re-activated'
+      },
+      {
+        feature: 'PayDollar False "Got Hacked" & Achievements',
+        v1_7: '10 achievements in Achievements.ach',
+        v1_8: 'Achievements.ach with V1.8 updates',
+        v1_8_5: '12th achievement ("There is no such thing as free money hack!") when reporting "Got Hacked" without being hacked by Smart AI (returns unhacked reply, not 2FA)'
+      }
+    ];
+
+    // Persistent State (with safe fallback)
+    const STORAGE_KEY = 'windy7_tutorial_state_v1';
+    let appState = {
+      activeView: 'v1_8_5', // 'v1_7' | 'v1_8' | 'v1_8_5' | 'compare'
+      checkedSteps: {},   // { [stepId]: boolean }
+      searchQuery: '',
+      categoryFilter: 'all' // 'all' | 'economy' | 'trap' | 'recovery' | 'achievement'
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            ...appState,
+            ...parsed,
+            checkedSteps: parsed.checkedSteps || {}
+          };
+        }
+      } catch (err) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function showToast(message, tone = 'info') {
+      const toast = document.getElementById('statusToast');
+      const textEl = document.getElementById('statusToastText');
+      if (!toast || !textEl) return;
+
+      const styles = {
+        info: 'bg-sky-950/85 border-sky-500/40 text-sky-200',
+        success: 'bg-emerald-950/85 border-emerald-500/40 text-emerald-200',
+        warn: 'bg-amber-950/85 border-amber-500/40 text-amber-200'
+      };
+
+      toast.className = `rounded-xl px-4 py-3 text-sm font-medium border flex items-center justify-between gap-3 ${styles[tone] || styles.info}`;
+      textEl.textContent = message;
+      toast.classList.remove('hidden');
+    }
+
+    function hideToast() {
+      const toast = document.getElementById('statusToast');
+      if (toast) toast.classList.add('hidden');
+    }
+
+    function setActiveView(viewId) {
+      appState.activeView = viewId;
+      saveState();
+      updateTabStyles();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateTabStyles() {
+      const views = ['v1_7', 'v1_8', 'v1_8_5', 'compare'];
+      views.forEach((v) => {
+        const btn = document.getElementById(`tab-${v}`);
+        if (!btn) return;
+        const isSelected = appState.activeView === v;
+        btn.setAttribute('aria-selected', String(isSelected));
+        if (isSelected) {
+          btn.className =
+            'view-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap border bg-sky-500/20 text-sky-200 border-sky-400/50 shadow-sm shadow-sky-500/20';
+        } else {
+          btn.className =
+            'view-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 whitespace-nowrap border bg-slate-900/60 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700';
+        }
+      });
+    }
+
+    function toggleStep(stepId) {
+      appState.checkedSteps[stepId] = !appState.checkedSteps[stepId];
+      saveState();
+      render();
+    }
+
+    function resetCurrentProgress() {
+      const ver = VERSION_DATA[appState.activeView];
+      if (!ver) return;
+      ver.steps.forEach((s) => {
+        delete appState.checkedSteps[s.id];
+      });
+      saveState();
+      render();
+      showToast(`Reset checklist progress for ${ver.label}.`, 'info');
+    }
+
+    function resetAllProgress() {
+      appState.checkedSteps = {};
+      saveState();
+      render();
+      showToast('Cleared all tutorial step checklists across all versions.', 'warn');
+    }
+
+    function handleSearchInput(value) {
+      appState.searchQuery = value;
+      saveState();
+      renderFilteredSectionsOnly();
+    }
+
+    function setCategoryFilter(cat) {
+      appState.categoryFilter = cat;
+      saveState();
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function matchesFilter(item) {
+      const q = (appState.searchQuery || '').trim().toLowerCase();
+      const cat = appState.categoryFilter || 'all';
+      const matchesCat = cat === 'all' || item.category === cat;
+      if (!matchesCat) return false;
+      if (!q) return true;
+
+      const haystack = [
+        item.title,
+        item.summary || '',
+        item.description || '',
+        item.phase || '',
+        ...(item.details || []),
+        ...(item.tags || [])
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      return haystack.includes(q);
+    }
+
+    function renderVersionGuide(ver) {
+      const completedCount = ver.steps.filter((s) => !!appState.checkedSteps[s.id]).length;
+      const totalCount = ver.steps.length;
+      const pct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
+
+      const filteredSteps = ver.steps.filter(matchesFilter);
+      const filteredMechanics = ver.mechanics.filter(matchesFilter);
+
+      const categories = [
+        { id: 'all', label: 'All Topics' },
+        { id: 'economy', label: 'Desktop & Economy' },
+        { id: 'trap', label: 'Traps & BSOD' },
+        { id: 'recovery', label: 'Recovery & Files' },
+        { id: 'achievement', label: 'Achievements' }
+      ];
+
+      return `
+        <!-- Version Hero Banner -->
+        <section class="glass-panel rounded-2xl p-5 sm:p-7 border border-slate-700/70">
+          <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+            <div class="space-y-3 max-w-3xl">
+              <div class="flex items-center flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">
+                  ${escapeHtml(ver.label)} Walkthrough
+                </span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700">
+                  ${escapeHtml(ver.badge)}
+                </span>
+                <span class="text-xs font-mono text-slate-400">
+                  Source: ${escapeHtml(ver.sourceFile)}
+                </span>
+              </div>
+
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                Windy 7 Simulator (${escapeHtml(ver.label)}) Step-by-Step Guide
+              </h2>
+
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                ${escapeHtml(ver.summary)}
+              </p>
+
+              <!-- Key Highlights -->
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                ${ver.highlights
+                  .map(
+                    (h) => `
+                  <li class="flex items-start gap-2 text-xs sm:text-sm text-slate-200 bg-slate-900/55 rounded-xl p-2.5 border border-slate-800/80">
+                    <span class="mt-0.5 w-4 h-4 rounded-full bg-sky-500/20 text-sky-300 flex items-center justify-center text-[10px] font-bold shrink-0">✓</span>
+                    <span>${escapeHtml(h)}</span>
+                  </li>`
+                  )
+                  .join('')}
+              </ul>
+            </div>
+
+            <!-- Interactive Progress Card -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 lg:w-80 shrink-0 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  Walkthrough Progress
+                </span>
+                <span class="text-sm font-mono font-bold text-sky-300">${pct}%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-800 overflow-hidden">
+                <div
+                  class="h-full rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400 transition-all duration-300"
+                  style="width: ${pct}%"
+                ></div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>${completedCount} of ${totalCount} steps completed</span>
+                <button
+                  type="button"
+                  onclick="resetCurrentProgress()"
+                  class="text-slate-300 hover:text-rose-300 underline underline-offset-2 transition"
+                >
+                  Reset
+                </button>
+              </div>
+              <div class="pt-2 border-t border-slate-800 text-xs text-slate-400 leading-relaxed">
+                ${escapeHtml(ver.achievementsNote)}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Search & Filter Bar -->
+        <section class="glass-panel rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+            <input
+              id="tutorialSearchInput"
+              type="text"
+              value="${escapeHtml(appState.searchQuery)}"
+              oninput="handleSearchInput(this.value)"
+              placeholder="Filter steps & mechanics (e.g., Smart AI, BSOD, Bmail, PayDollar, 2FA, Minecoins)..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400"
+            />
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
+            ${categories
+              .map((c) => {
+                const active = appState.categoryFilter === c.id;
+                return `
+                  <button
+                    type="button"
+                    onclick="setCategoryFilter('${c.id}')"
+                    class="px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap border transition ${
+                      active
+                        ? 'bg-sky-500/20 text-sky-200 border-sky-400/50'
+                        : 'bg-slate-900/70 text-slate-400 border-slate-800 hover:text-slate-200'
+                    }"
+                  >
+                    ${escapeHtml(c.label)}
+                  </button>`;
+              })
+              .join('')}
+          </div>
+        </section>
+
+        <!-- Dynamic Filterable Results Container -->
+        <div id="filteredSections" class="space-y-8">
+          ${renderFilteredSectionsHtml(ver, filteredSteps, filteredMechanics)}
+        </div>
+      `;
+    }
+
+    function renderFilteredSectionsHtml(ver, filteredSteps, filteredMechanics) {
+      return `
+        <!-- Step-by-Step Checklist -->
+        <section class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-xl font-bold text-white">Step-by-Step Walkthrough Checklist</h3>
+              <p class="text-xs sm:text-sm text-slate-400">
+                Click any step card or checkbox to mark your progress as you play ${escapeHtml(ver.label)}.
+              </p>
+            </div>
+            <span class="text-xs font-mono text-slate-400">
+              Showing ${filteredSteps.length} of ${ver.steps.length} steps
+            </span>
+          </div>
+
+          ${
+            filteredSteps.length === 0
+              ? `
+              <div class="glass-card rounded-2xl p-8 text-center space-y-2">
+                <p class="text-slate-300 font-medium">No steps match your current search or filter.</p>
+                <button
+                  type="button"
+                  onclick="appState.searchQuery=''; appState.categoryFilter='all'; saveState(); render();"
+                  class="px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/40 hover:bg-sky-500/30 transition"
+                >
+                  Clear Filters
+                </button>
+              </div>`
+              : `
+              <div class="grid grid-cols-1 gap-4">
+                ${filteredSteps
+                  .map((step, idx) => {
+                    const checked = !!appState.checkedSteps[step.id];
+                    return `
+                    <article
+                      class="glass-card rounded-2xl p-5 sm:p-6 ${
+                        checked ? 'border-emerald-500/40 bg-emerald-950/15' : ''
+                      }"
+                    >
+                      <div class="flex items-start gap-4">
+                        <button
+                          type="button"
+                          aria-pressed="${checked}"
+                          onclick="toggleStep('${step.id}')"
+                          class="mt-0.5 w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition ${
+                            checked
+                              ? 'bg-emerald-500 border-emerald-400 text-slate-950 font-bold'
+                              : 'bg-slate-900/90 border-slate-600 hover:border-sky-400 text-transparent'
+                          }"
+                          title="${checked ? 'Mark step incomplete' : 'Mark step complete'}"
+                        >
+                          ✓
+                        </button>
+
+                        <div class="flex-1 min-w-0 space-y-2.5">
+                          <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-sky-400">
+                              ${escapeHtml(step.phase)} • Step ${idx + 1}
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium capitalize bg-slate-800 text-slate-300 border border-slate-700">
+                              ${escapeHtml(step.category)}
+                            </span>
+                          </div>
+
+                          <h4
+                            onclick="toggleStep('${step.id}')"
+                            class="text-lg font-bold cursor-pointer transition ${
+                              checked ? 'line-through text-slate-400' : 'text-white hover:text-sky-300'
+                            }"
+                          >
+                            ${escapeHtml(step.title)}
+                          </h4>
+
+                          <p class="text-sm text-slate-300 leading-relaxed">
+                            ${escapeHtml(step.summary)}
+                          </p>
+
+                          <ul class="space-y-1.5 pt-1">
+                            ${step.details
+                              .map(
+                                (d) => `
+                              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300">
+                                <span class="text-sky-400 font-bold mt-0.5">•</span>
+                                <span>${escapeHtml(d)}</span>
+                              </li>`
+                              )
+                              .join('')}
+                          </ul>
+
+                          ${
+                            step.warning
+                              ? `
+                              <div class="mt-3 rounded-xl p-3 bg-amber-500/10 border border-amber-400/30 text-amber-200 text-xs sm:text-sm flex items-start gap-2.5">
+                                <span class="font-bold shrink-0">⚠️ Watch Out:</span>
+                                <span>${escapeHtml(step.warning)}</span>
+                              </div>`
+                              : ''
+                          }
+
+                          ${
+                            step.tip
+                              ? `
+                              <div class="mt-2 rounded-xl p-3 bg-sky-500/10 border border-sky-400/30 text-sky-200 text-xs sm:text-sm flex items-start gap-2.5">
+                                <span class="font-bold shrink-0">💡 Pro Tip:</span>
+                                <span>${escapeHtml(step.tip)}</span>
+                              </div>`
+                              : ''
+                          }
+                        </div>
+                      </div>
+                    </article>`;
+                  })
+                  .join('')}
+              </div>`
+          }
+        </section>
+
+        <!-- Key Mechanics & Reference Cards -->
+        <section class="space-y-4">
+          <div>
+            <h3 class="text-xl font-bold text-white">Core Mechanics &amp; Systems (${escapeHtml(ver.label)})</h3>
+            <p class="text-xs sm:text-sm text-slate-400">
+              Quick reference for apps, shortcuts, trap behaviors, and recovery rules in this build.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${filteredMechanics
+              .map(
+                (m) => `
+              <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-mono uppercase bg-slate-800 text-sky-300 border border-slate-700">
+                      ${escapeHtml(m.category)}
+                    </span>
+                  </div>
+                  <h4 class="text-base font-bold text-white">${escapeHtml(m.title)}</h4>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(m.description)}</p>
+                </div>
+              </div>`
+              )
+              .join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderFilteredSectionsOnly() {
+      const ver = VERSION_DATA[appState.activeView];
+      const container = document.getElementById('filteredSections');
+      if (!ver || !container) {
+        render();
+        return;
+      }
+      const filteredSteps = ver.steps.filter(matchesFilter);
+      const filteredMechanics = ver.mechanics.filter(matchesFilter);
+      container.innerHTML = renderFilteredSectionsHtml(ver, filteredSteps, filteredMechanics);
+    }
+
+    function renderComparisonView() {
+      return `
+        <section class="glass-panel rounded-2xl p-5 sm:p-7 border border-slate-700/70 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-violet-500/20 text-violet-300 border border-violet-400/30">
+                Side-by-Side Changelog
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">
+                Compare V1.7 vs. V1.8 vs. V1.8.5
+              </h2>
+              <p class="text-sm text-slate-300 mt-1 max-w-3xl">
+                See how Windy 7 Simulator evolves from V1.7’s core mechanics to V1.8’s Bmail &amp; Boogle refinements and V1.8.5’s 12th achievement &amp; 2FA/MacroFlash Defender rules.
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="setActiveView('v1_8_5')"
+                class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 hover:bg-emerald-500/30 transition"
+              >
+                Open V1.8.5 Guide
+              </button>
+            </div>
+          </div>
+
+          <!-- Highlight Cards for V1.8 & V1.8.5 -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <div class="glass-card rounded-2xl p-4 space-y-1.5">
+              <div class="text-xs font-mono font-bold text-sky-400">V1.7 BASELINE</div>
+              <h3 class="font-bold text-white">Core Sandbox &amp; 10 Achievements</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Aero Glass themes, Minecoins Miner ($1,000.00 start USD bank), Windy Donate, Boogle forced letters, Smart AI v4.2 10-button trap, 60s BSOD, McCoffee 3-step wizard, and Computer folders.
+              </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 space-y-1.5">
+              <div class="text-xs font-mono font-bold text-indigo-400">V1.8 UPDATE</div>
+              <h3 class="font-bold text-white">Bmail Auto-Fill &amp; Search Handling</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Refines Bmail’s message box so pressing any key or Backspace fills the recovery report template, alongside updated Boogle search handling (P for PayDollar Costumer Service, B/G for Bmail).
+              </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 space-y-1.5 border-emerald-500/30">
+              <div class="text-xs font-mono font-bold text-emerald-400">V1.8.5 LATEST</div>
+              <h3 class="font-bold text-white">12th Achievement &amp; Order Check</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Adds the 12th achievement ("There is no such thing as free money hack!") for unhacked "Got Hacked" reports to PayDollar, and blocks premature 2FA while Smart AI.exe is active / before MacroFlash Defender is re-activated.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Comparison Table -->
+        <section class="glass-panel rounded-2xl overflow-hidden border border-slate-700/70">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-900/90 border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400">
+                  <th class="py-3.5 px-4 font-semibold min-w-[180px]">Feature / Mechanic</th>
+                  <th class="py-3.5 px-4 font-semibold min-w-[220px] text-sky-300">V1.7</th>
+                  <th class="py-3.5 px-4 font-semibold min-w-[220px] text-indigo-300">V1.8</th>
+                  <th class="py-3.5 px-4 font-semibold min-w-[240px] text-emerald-300">V1.8.5</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+                ${COMPARISON_ROWS.map(
+                  (row) => `
+                  <tr class="hover:bg-slate-800/35 transition">
+                    <td class="py-3.5 px-4 font-semibold text-white align-top">${escapeHtml(row.feature)}</td>
+                    <td class="py-3.5 px-4 text-slate-300 align-top leading-relaxed">${escapeHtml(row.v1_7)}</td>
+                    <td class="py-3.5 px-4 text-slate-300 align-top leading-relaxed">${escapeHtml(row.v1_8)}</td>
+                    <td class="py-3.5 px-4 text-slate-200 align-top leading-relaxed">${escapeHtml(row.v1_8_5)}</td>
+                  </tr>`
+                ).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function render() {
+      updateTabStyles();
+      const contentEl = document.getElementById('appContent');
+      if (!contentEl) return;
+
+      if (appState.activeView === 'compare') {
+        contentEl.innerHTML = renderComparisonView();
+      } else {
+        const ver = VERSION_DATA[appState.activeView] || VERSION_DATA.v1_8_5;
+        contentEl.innerHTML = renderVersionGuide(ver);
+      }
+    }
+
+    // Initialize application on DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      render();
+    });
+  </script>
+</body>
+</html>
